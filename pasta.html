@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Story of Pasta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and generous, like a good trattoria host explaining the menu
+   IDEA a trattoria table: red gingham cloth, the menu card, the chalkboard of specials
+   PICTURE a plate of spaghetti al pomodoro on gingham with basil, fork and dry shapes scattered
+   COLOUR tablecloth white, tomato red dominant, basil green support, durum gold for pasta; night = wine-dark room
+   TYPE Abril Fatface (trattoria signage) + Libre Franklin
+   LAYOUT laptop: title over full-width scene band; phone: title, scene, nav */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#1c1311);--ink:light-dark(#2a1a14,#f4eadb);--soft:light-dark(#6b5448,#c9b8a6);--red:light-dark(#c4261b,#e2503f);--redd:light-dark(#9c1d14,#b8362a);--green:light-dark(#2f6b3a,#7fbf86);--gold:#e9b949;--goldd:#b98a20;--card:light-dark(#fff,#2a1d19);--line:light-dark(#ecdccb,#4a3630);--board:light-dark(#2b3a2f,#16201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);color:var(--red)}
+h3{font-size:22px}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--red)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft);max-width:62ch;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{min-height:100svh;display:grid;place-items:center;padding:32px max(5vw,16px);background-color:light-dark(#fff8f0,#2a1916);background-image:linear-gradient(90deg,color-mix(in srgb,var(--red) 40%,transparent) 50%,transparent 50%),linear-gradient(color-mix(in srgb,var(--red) 40%,transparent) 50%,transparent 50%);background-size:64px 64px}
+.menu{width:min(560px,100%);background:light-dark(#fffdf6,#241815);color:var(--ink);border-radius:4px;padding:clamp(28px,5vw,48px) clamp(22px,5vw,52px);box-shadow:0 18px 40px rgba(0,0,0,.28);outline:2px solid var(--red);outline-offset:-12px;text-align:center}
+.menu .hi{font-family:"Abril Fatface",Georgia,serif;font-size:22px;color:var(--green);margin:0}
+.menu h1{font-size:clamp(44px,9vw,72px);color:var(--red);margin:6px 0 8px}
+.menu .sub{color:var(--soft);margin:0 auto 22px;max-width:36ch}
+.menu ol{list-style:none;margin:0 0 26px;padding:0;text-align:left}
+.menu li a{display:grid;grid-template-columns:clamp(5.5em,22vw,7.5em) minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 4px;border-bottom:1px dotted var(--line);color:var(--ink);text-decoration:none}
+.menu li a:hover,.menu li a:focus-visible{background:color-mix(in srgb,var(--gold) 22%,transparent);outline:none}
+.menu li i{font-family:"Abril Fatface",Georgia,serif;font-style:normal;color:var(--red);font-size:17px}
+.start{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--red);color:#fff;font:700 17px "Libre Franklin",sans-serif;text-decoration:none}
+.start:hover,.start:focus-visible{background:var(--redd);outline:3px solid var(--gold);outline-offset:2px}
+.start span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+</style>
+<section class="cover" id="welcome" aria-label="Welcome">
+<div class="menu">
+<p class="hi">Benvenuti a tavola</p>
+<h1>The Story of Pasta</h1>
+<p class="sub">An illustrated guide to Italy's favourite food, served in seven courses.</p>
+<ol>
+<li><a href="#origins"><i>Antipasto</i>Where pasta comes from</a></li>
+<li><a href="#making"><i>Primo</i>How pasta is made</a></li>
+<li><a href="#shapes"><i>Secondo</i>A field guide to shapes</a></li>
+<li><a href="#sauces"><i>Contorno</i>The great sauces</a></li>
+<li><a href="#regions"><i>Formaggi</i>A map of Italy's pasta</a></li>
+<li><a href="#cook"><i>Dolce</i>Cook it yourself</a></li>
+<li><a href="#myths"><i>Caffè</i>Myths, busted</a></li>
+</ol>
+<a class="start" href="#top">Start the meal <span aria-hidden="true">↓</span></a>
+</div>
+</section>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
+.burger{display:none;margin-left:auto;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:2px solid rgba(255,255,255,.7);border-radius:999px;background:transparent;color:#fff;font:700 15px "Libre Franklin",sans-serif;cursor:pointer}
+.burger:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.burger i{position:relative;width:18px;height:2px;background:#fff;transition:background .2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:#fff;transition:transform .2s}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.burger[aria-expanded=true] i{background:transparent}
+.burger[aria-expanded=true] i::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] i::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:900px){.burger{display:inline-flex}
+nav .wrap{flex-wrap:wrap;gap:0}
+nav .wrap ul{display:none;flex-direction:column;width:100%;margin:8px 0 4px;padding-top:6px;border-top:1px solid rgba(255,255,255,.3);max-height:calc(100svh - 80px);overflow-y:auto}
+nav .wrap ul.open{display:flex}
+nav li a{font-size:17px;padding:13px 12px;min-height:48px}}
+nav .brand{font-family:"Abril Fatface",Georgia,serif;font-size:22px;white-space:nowrap;color:#fff;text-decoration:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+nav li a{display:block;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 10px;border-radius:6px;white-space:nowrap}
+nav li a:hover,nav li a:focus-visible{background:var(--redd);outline:none}
+.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:0}
+.hero h1{font-size:clamp(46px,8vw,92px);color:var(--red)}
+.hero .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.facts div{border-top:2px solid var(--ink);padding-top:8px;font-size:14.5px;color:var(--soft)}
+.facts b{display:block;font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:30px;color:var(--ink);line-height:1.1}
+.scene{margin-top:28px;height:clamp(300px,44vw,520px);position:relative;overflow:hidden;border-radius:0}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.hero .row{grid-template-columns:1fr}.facts{grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr))}.facts b{white-space:nowrap}}
+</style>
+<nav aria-label="Sections"><div class="wrap">
+<a class="brand" href="#welcome">Pasta</a>
+<button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="navlist"><i aria-hidden="true"></i><span>Menu</span></button>
+<ul id="navlist">
+<li><a href="#origins">Origins</a></li>
+<li><a href="#making">How it's made</a></li>
+<li><a href="#shapes">Shapes</a></li>
+<li><a href="#sauces">Sauces</a></li>
+<li><a href="#regions">Pasta map</a></li>
+<li><a href="#cook">Cook it</a></li>
+<li><a href="#myths">Myths</a></li>
+</ul></div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+<div class="row">
+<div>
+<h1>Flour, water and nine centuries</h1>
+<p class="lede">Flour, water, sometimes egg. From a Sicilian mill town in the 1150s to every kitchen on earth, here is how Italy's favourite food is made, shaped, sauced and cooked, and which famous "facts" about it are wrong.</p>
+</div>
+<div class="facts">
+<div><b>1154</b>first clear record of a dried-pasta industry, in Sicily</div>
+<div><b>100&nbsp;g</b>of flour to one egg: the classic fresh-pasta rule</div>
+<div><b>1 : 10 : 100</b>litre of water, grams of salt, grams of pasta</div>
+</div>
+</div>
+</div>
+<div class="scene" aria-label="Illustration: a plate of spaghetti with tomato sauce and basil on a red checked tablecloth">
+<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" id="hero">
+<defs>
+<pattern id="ging" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+<rect width="56" height="56" style="fill:light-dark(#fff8f0,#3a2622)"/>
+<rect width="28" height="56" fill="var(--red)" opacity=".38"/>
+<rect width="56" height="28" fill="var(--red)" opacity=".38"/>
+</pattern>
+<radialGradient id="plate" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#f1ebe2"/><stop offset="1" stop-color="#d9cfc2"/></radialGradient>
+<radialGradient id="sauce" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#e8452f"/><stop offset="1" stop-color="#a8180f"/></radialGradient>
+<linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#cfd3d6"/><stop offset=".5" stop-color="#f7f8f9"/><stop offset="1" stop-color="#a9afb4"/></linearGradient>
+<path id="leaf" d="M0 0 C 14 -18 44 -20 60 0 C 44 20 14 18 0 0 Z"/>
+</defs>
+<rect width="1200" height="520" fill="url(#ging)"/>
+<ellipse cx="610" cy="300" rx="330" ry="210" fill="#000" opacity=".16"/>
+<ellipse cx="600" cy="282" rx="320" ry="205" fill="url(#plate)"/>
+<ellipse cx="600" cy="282" rx="236" ry="148" fill="#fff" opacity=".55" stroke="#e2d8cb" stroke-width="3"/>
+<g id="strands"></g>
+<path d="M520 230 C 560 190 660 188 700 228 C 726 256 690 300 640 304 C 580 310 500 280 520 230 Z" fill="url(#sauce)"/>
+<path d="M560 226 C 590 208 640 210 660 226" stroke="#ff8a6e" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+<g fill="#e8e0c8" opacity=".95">
+<circle cx="585" cy="250" r="4"/><circle cx="612" cy="262" r="3"/><circle cx="640" cy="244" r="4"/><circle cx="598" cy="276" r="3"/><circle cx="660" cy="268" r="3"/><circle cx="626" cy="236" r="2.5"/>
+</g>
+<g fill="#2f7d3c"><use href="#leaf" transform="translate(628 214) rotate(-30) scale(1)"/><use href="#leaf" transform="translate(632 214) rotate(20) scale(.85)"/></g>
+<path d="M632 214 L 680 192" stroke="#1f5a2a" stroke-width="2"/>
+<g transform="translate(980 60) rotate(14)">
+<rect x="-10" y="120" width="20" height="300" rx="10" fill="url(#steel)"/>
+<path d="M-30 0 v90 q0 34 30 40 q30 -6 30 -40 v-90" fill="none" stroke="url(#steel)" stroke-width="9" stroke-linecap="round"/>
+<path d="M-10 0 v90 M10 0 v90" stroke="#c4c9cd" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g id="scatter"></g>
+<g transform="translate(150 380)"><use href="#leaf" fill="#2f7d3c" transform="rotate(-20) scale(1.4)"/><use href="#leaf" fill="#3c8e48" transform="translate(30 -14) rotate(-70) scale(1.1)"/></g>
+</svg>
+</div>
+</header>
+
+<style>
+.origins .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:40px;margin-top:28px}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--red)}
+.tl li{position:relative;padding:0 0 22px 24px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.tl time{font-family:"Abril Fatface",Georgia,serif;font-size:24px;color:var(--red);display:block;line-height:1.2;white-space:nowrap}
+.tl h3{font-family:"Libre Franklin",sans-serif;font-weight:700;font-size:17px;margin:2px 0 4px}
+.tl p{font-size:15.5px;color:var(--soft);margin:0}
+.side p{font-size:17px}
+.quote{margin:20px 0;padding:18px 20px;background:var(--board);color:#f3efe4;border-radius:6px;font-size:16px}
+.quote b{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:24px;display:block;color:var(--gold);margin-bottom:6px}
+@media(max-width:820px){.origins .grid{grid-template-columns:1fr}}
+</style>
+<section class="band origins" id="origins"><div class="wrap">
+<h2>Where pasta really comes from</h2>
+<p class="lede">Not from China, and not from one inventor. Pasta grew out of Mediterranean grain cultures; the dried kind took root in Arab-ruled Sicily and spread up the peninsula through trade.</p>
+<div class="grid">
+<div class="side">
+<p>The Arabs, who ruled Sicily for over two centuries from the 800s, knew that dried dough keeps for months, ideal for long journeys. In 1154 the geographer al-Idrisi, writing for the Norman king Roger II, described the town of Trabia near Palermo, where water-driven mills and farms produced so much pasta that it was shipped across the Mediterranean.</p>
+<p>For centuries pasta was festive food for the rich. That changed in 17th-century Naples, when wheat got cheap, meat got expensive, and a mechanical screw press, the <i>torchio</i>, made pasta in bulk. Neapolitans went from "leaf-eaters" to <i>mangiamaccheroni</i>, "macaroni-eaters", buying plain pasta from street stalls and eating it with their hands.</p>
+<div class="quote"><b>Pasta</b>simply means "paste" or "dough" in Italian. The word for the whole family of shapes is older than most of the shapes themselves.</div>
+<p>Tomato came late. The Americas' tomato reached Italy in the 1500s, but the first printed recipe pairing pasta with tomato sauce only appeared in Naples in 1839.</p>
+</div>
+<ol class="tl">
+<li><time>c. 1154</time><h3>Sicily's pasta mills</h3><p>Al-Idrisi records a working dried-pasta industry at Trabia, the oldest clear evidence of pasta made for trade.</p></li>
+<li><time>1270s</time><h3>Macaroni in Genoa</h3><p>A Genoese record lists a basket of "macaroni" while Marco Polo was still away in Asia.</p></li>
+<li><time>c. 1350</time><h3>Boccaccio's dream</h3><p>The <i>Decameron</i> imagines a mountain of grated Parmesan with cooks rolling macaroni and ravioli down it.</p></li>
+<li><time>1600s</time><h3>Naples industrialises</h3><p>The <i>torchio</i> press and cheap wheat turn pasta into everyday street food.</p></li>
+<li><time>1839</time><h3>Pasta meets tomato</h3><p>Ippolito Cavalcanti, Duke of Buonvicino, prints vermicelli with tomato sauce in his Neapolitan cookbook.</p></li>
+<li><time>1863</time><h3>Pesto on paper</h3><p>Giovanni Battista Ratto's <i>La Cuciniera Genovese</i> gives an early written pesto with basil.</p></li>
+<li><time>1908–14</time><h3>Alfredo's butter fettuccine</h3><p>Alfredo Di Lelio serves extra-buttery fettuccine in Rome; Hollywood visitors make it world-famous.</p></li>
+<li><time>1950</time><h3>Carbonara appears</h3><p>The name first shows up in print in <i>La Stampa</i>, linked to postwar Rome.</p></li>
+<li><time>1982</time><h3>Ragù made official</h3><p>Bologna's chapter of the Accademia Italiana della Cucina registers a reference ragù recipe, updated in 2023.</p></li>
+<li><time>2020</time><h3>Amatriciana protected</h3><p>"Amatriciana Tradizionale" becomes an EU Traditional Speciality Guaranteed.</p></li>
+</ol>
+</div>
+</div></section>
+
+<style>
+.making{background:var(--board);color:#f3efe4}
+.making h2{color:var(--gold)}
+.making .lede{color:#d8d2c2}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
+.method{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:24px}
+.method h3{color:#fff;font-size:28px;margin-bottom:6px}
+.method .sub{color:#c9c2b0;font-size:15px;margin-bottom:14px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
+.steps svg{width:64px;height:48px}
+.steps b{display:block;color:#fff}
+.steps span{font-size:15px;color:#d8d2c2}
+.dies{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.dies div{background:rgba(233,185,73,.12);border-radius:8px;padding:14px 16px;font-size:15px;color:#e8e1cf}
+.dies b{color:var(--gold);display:block;font-size:16px}
+.tech{margin-top:36px}
+.tech h3{color:#fff;font-size:30px}
+.tech .sub{color:#d8d2c2;max-width:70ch;margin:6px 0 18px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.tq{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:16px}
+.tq svg{width:100%;height:70px;display:block;margin-bottom:6px}
+.tq .how{font-size:13.5px;font-weight:700;color:var(--gold);margin:0}
+.tq b{display:block;color:#fff;font-size:19px;margin:2px 0 6px}
+.tq{display:flex;flex-direction:column}
+.tq p{font-size:14.5px;color:#d8d2c2;margin:0}
+.vids{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:12px}
+.vid{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px 6px 6px;border-radius:8px;background:rgba(0,0,0,.25);color:#fff;text-decoration:none;font-size:14px;line-height:1.3}
+.vid:hover,.vid:focus-visible{background:var(--red);outline:none}
+.vid .pl{flex:none;width:32px;height:32px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.vid:hover .pl,.vid:focus-visible .pl{background:#fff}
+.vid .pl::before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.vid:hover .pl::before,.vid:focus-visible .pl::before{border-left-color:var(--red)}
+.vid small{display:block;color:#c9c2b0;font-size:12.5px}
+.vid:hover small,.vid:focus-visible small{color:#ffe3dc}
+.method .vids{padding-top:16px}
+@media(max-width:820px){.two,.dies{grid-template-columns:1fr}}
+</style>
+<section class="band making" id="making"><div class="wrap">
+<h2>How pasta is made</h2>
+<p class="lede">Italy has two great pasta traditions. The south built its fame on dried pasta from hard durum wheat; the north, especially Emilia-Romagna, on soft fresh pasta rich with egg. Neither is "better": each suits different sauces.</p>
+<div class="two">
+<div class="method">
+<h3>Dried pasta <i>(pasta secca)</i></h3>
+<p class="sub">Durum wheat semolina + water. Italian law says dried pasta sold in Italy must be made from durum wheat.</p>
+<ol class="steps">
+<li><svg viewBox="0 0 64 48"><path d="M8 40 Q32 4 56 40 Z" fill="var(--gold)"/><circle cx="24" cy="30" r="2" fill="#b98a20"/><circle cx="36" cy="24" r="2" fill="#b98a20"/><circle cx="42" cy="34" r="2" fill="#b98a20"/></svg><div><b>Mill</b><span>Hard durum grains are ground into golden, sandy semolina, high in protein and gluten.</span></div></li>
+<li><svg viewBox="0 0 64 48"><rect x="10" y="14" width="44" height="26" rx="6" fill="#8d9aa0"/><path d="M18 26 q14 -12 28 0" stroke="var(--gold)" stroke-width="6" fill="none"/></svg><div><b>Mix</b><span>Roughly three parts semolina to one part water are kneaded into a stiff, crumbly dough.</span></div></li>
+<li><svg viewBox="0 0 64 48"><rect x="6" y="6" width="22" height="24" rx="3" fill="#b07a3c"/><g stroke="var(--gold)" stroke-width="3"><path d="M12 30v14M18 30v14M24 30v14"/></g><path d="M34 24h22" stroke="#d8d2c2" stroke-width="2" stroke-dasharray="3 3"/></svg><div><b>Extrude</b><span>The dough is pushed under pressure through a metal plate, the <i>die</i>, whose holes set the shape.</span></div></li>
+<li><svg viewBox="0 0 64 48"><path d="M6 8h52" stroke="#d8d2c2" stroke-width="3"/><g stroke="var(--gold)" stroke-width="3"><path d="M14 8v34M22 8v30M30 8v36M38 8v32M46 8v34"/></g></svg><div><b>Dry</b><span>Pasta is dried until hard. Slow, low-temperature drying (sometimes days) keeps more flavour; industrial lines can do it in hours.</span></div></li>
+</ol>
+<div class="dies">
+<div><b>Bronze die</b>Leaves a rough, chalky surface that grips sauce. Look for "trafilata al bronzo".</div>
+<div><b>Teflon die</b>Faster and cheaper; makes shiny, smooth pasta that sauce slides off more easily.</div>
+</div>
+<div class="vids"><a class="vid" href="https://www.youtube.com/watch?v=f2XUn6XV-SA" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"></span><span>Watch: semolina &amp; water pasta dough<small>q.b. Cucina · YouTube</small></span></a></div>
+</div>
+<div class="method">
+<h3>Fresh egg pasta <i>(pasta all'uovo)</i></h3>
+<p class="sub">Soft "00" flour + egg. The classic rule: 100&nbsp;g flour per egg, about one serving.</p>
+<ol class="steps">
+<li><svg viewBox="0 0 64 48"><path d="M4 40 Q32 2 60 40 Z" fill="#f3ead6"/><ellipse cx="32" cy="30" rx="11" ry="7" fill="#fff"/><circle cx="32" cy="30" r="5" fill="var(--gold)"/></svg><div><b>Make a well</b><span>Heap the flour on a board, hollow out the centre and crack in the eggs.</span></div></li>
+<li><svg viewBox="0 0 64 48"><circle cx="32" cy="26" r="16" fill="var(--gold)"/><path d="M22 22 q10 -8 20 0" stroke="#b98a20" stroke-width="2" fill="none"/></svg><div><b>Knead &amp; rest</b><span>Beat the eggs with a fork, draw in flour, then knead about 10 minutes until silky. Wrap and rest 30 minutes.</span></div></li>
+<li><svg viewBox="0 0 64 48"><rect x="4" y="30" width="56" height="10" rx="2" fill="var(--gold)"/><rect x="8" y="14" width="48" height="10" rx="5" fill="#b07a3c"/></svg><div><b>Roll</b><span>Roll with a long pin (the Bolognese <i>sfoglia</i> tradition) or a pasta machine until thin.</span></div></li>
+<li><svg viewBox="0 0 64 48"><g fill="var(--gold)"><rect x="6" y="8" width="8" height="34" rx="2"/><rect x="18" y="8" width="8" height="34" rx="2"/><rect x="30" y="8" width="8" height="34" rx="2"/></g><rect x="44" y="12" width="14" height="14" rx="2" fill="var(--gold)" stroke="#b98a20" stroke-dasharray="2 2"/></svg><div><b>Cut or fill</b><span>Cut into tagliatelle or pappardelle, or fill and fold into ravioli and tortellini. Cook within minutes, not hours.</span></div></li>
+</ol>
+<div class="dies">
+<div><b>Richer dough</b>For filled pasta, many cooks add extra yolks for colour and silkiness.</div>
+<div><b>Egg-free fresh pasta</b>In the south, semolina and water are shaped by hand into orecchiette, cavatelli and more.</div>
+</div>
+</div>
+</div>
+<div class="tech">
+<h3>From dough to shape: five techniques</h3>
+<p class="sub">Once the dough is ready, it is either pushed through a mould (extrusion) or worked by hand: rolled, cut, pinched, folded or filled. The technique decides the shape, and the shape decides the sauce.</p>
+<div class="tg" id="techGrid"></div>
+</div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 20px}
+.chips button{font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--red);background:transparent;color:var(--red);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--red);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.shape{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px 16px}
+.shape svg{width:100%;height:96px;display:block;margin-bottom:8px}
+.shape h3{font-size:22px}
+.shape .mean{font-size:14px;color:var(--soft);font-style:italic;margin:2px 0 8px}
+.shape p{font-size:14.5px;margin:0}
+.shape .pair{margin-top:8px;font-size:14px;color:var(--green);font-weight:600}
+</style>
+<section class="band" id="shapes"><div class="wrap">
+<h2>A field guide to pasta shapes</h2>
+<p class="lede">Italy has well over 300 named shapes, and regional names multiply that. Shape is not decoration: it decides how much sauce a bite carries. Thin strands want light, slippery sauces; tubes and ridges trap chunky ones; flat ribbons hold rich, creamy ones.</p>
+<div class="chips" role="group" aria-label="Filter shapes">
+<button type="button" data-f="all" aria-pressed="true">All</button>
+<button type="button" data-f="long" aria-pressed="false">Long</button>
+<button type="button" data-f="ribbon" aria-pressed="false">Ribbons</button>
+<button type="button" data-f="short" aria-pressed="false">Short</button>
+<button type="button" data-f="filled" aria-pressed="false">Filled &amp; sheets</button>
+</div>
+<div class="shapes" id="shapeGrid"></div>
+</div></section>
+
+<style>
+.sauces{background:light-dark(#fbeee8,#2a1714)}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.sauce{background:var(--card);border-radius:10px;border:1px solid var(--line);display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px}
+.dot{width:72px;height:72px;border-radius:50%;box-shadow:inset -8px -10px 0 rgba(0,0,0,.18),inset 6px 6px 0 rgba(255,255,255,.25)}
+.sauce h3{font-size:24px}
+.sauce .reg{font-size:14px;color:var(--soft);margin:2px 0 8px}
+.sauce p{font-size:15px;margin:0 0 8px}
+.sauce dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:14.5px;margin:0}
+.sauce dt{font-weight:700;color:var(--green)}
+.sauce dd{margin:0}
+@media(max-width:820px){.sgrid{grid-template-columns:1fr}}
+@media(max-width:420px){.sauce{grid-template-columns:1fr}.dot{width:56px;height:56px}}
+</style>
+<section class="band sauces" id="sauces"><div class="wrap">
+<h2>The great sauces, explained</h2>
+<p class="lede">Most classic Italian sauces use five or six ingredients. What makes them work is technique: rendering fat slowly, emulsifying cheese with starchy pasta water, and finishing the pasta in the pan with the sauce.</p>
+<div class="sgrid" id="sauceGrid"></div>
+</div></section>
+
+<style>
+.divide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:24px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.zone{padding:18px 20px}
+.zone.n{background:light-dark(#fbf3dc,#2c2515)}.zone.c{background:light-dark(#fbeee8,#2a1714)}.zone.s{background:light-dark(#fff6d6,#2e2610)}
+.zone h3{font-size:26px;color:var(--red)}
+.zone .zc{font-size:14.5px;color:var(--soft);margin:4px 0 10px}
+.zone dl{margin:0;font-size:14.5px;display:grid;gap:6px}
+.zone dt{font-weight:700;color:var(--green)}
+.zone dd{margin:0}
+.note{font-size:15px;color:var(--soft);margin-top:12px}
+.div-line{stroke:var(--red);stroke-width:2;stroke-dasharray:8 6;fill:none}
+.div-t{font:600 13px "Libre Franklin",sans-serif;fill:var(--red);paint-order:stroke;stroke:light-dark(#e3eef2,#14232a);stroke-width:4px}
+@media(max-width:760px){.divide{grid-template-columns:1fr}}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;margin-top:28px;align-items:stretch}
+.map{position:relative;background:light-dark(#e3eef2,#14232a);border-radius:12px;aspect-ratio:520/600;max-height:720px;width:100%;justify-self:center}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.land{fill:light-dark(#f4ead2,#3b2f26);stroke:light-dark(#b9a27a,#7d6a52);stroke-width:1.2}
+.pin{cursor:pointer}
+.pin circle.b{fill:var(--red);stroke:#fff;stroke-width:3;transition:r .15s}
+.pin text{font:700 13px "Libre Franklin",sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#f4ead2,#3b2f26);stroke-width:4px}
+.pin:hover circle.b,.pin:focus-visible circle.b{r:13}
+.pin[aria-pressed=true] circle.b{fill:var(--green);r:14}
+.pin:focus{outline:none}.pin:focus-visible circle.ring{stroke:var(--gold);stroke-width:3}
+.ring{fill:none;stroke:var(--red);stroke-width:2;opacity:.5;animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{transform:scale(1);opacity:.6}to{transform:scale(2.2);opacity:0}}
+.hint{position:absolute;left:14px;bottom:12px;font-size:13.5px;color:var(--soft);background:var(--bg);padding:4px 10px;border-radius:999px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+.panel .where{font-size:14px;color:var(--soft);margin:0}
+.panel h3{font-size:clamp(28px,3.4vw,40px);color:var(--red);margin:4px 0 6px}
+.panel .about{color:var(--soft);font-size:15.5px}
+.dish{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.dish svg{width:120px;height:58px}
+.dish b{font-size:17.5px;display:block}
+.dish span{font-size:15px}
+.dish small{display:block;color:var(--green);font-weight:600;font-size:14px;margin-top:4px}
+.picker{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}
+.picker button{font:600 14px "Libre Franklin",sans-serif;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.picker button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+@media(max-width:860px){.mapwrap{grid-template-columns:1fr}.map{max-width:480px}}
+@media(max-width:420px){.dish{grid-template-columns:80px minmax(0,1fr)}.dish svg{width:80px;height:40px}.pin text{display:none}}
+</style>
+<section class="band regions" id="regions"><div class="wrap">
+<h2>A map of Italy's pasta</h2>
+<p class="lede" style="font-size:20px;color:var(--ink)">For Italians, pasta is the taste of home, and "home" means a very particular place.</p>
+<p class="lede">Italy only unified in 1861, and its cooking is still fiercely local: travel a few hours and the shapes, fats and cheeses change. Tap a pin to see what each region puts on the plate.</p>
+<div class="divide">
+<div class="zone n"><h3>North</h3><p class="zc">Cooler, wetter, mountainous; soft wheat, dairy and plenty of eggs.</p><dl><dt>Dough</dt><dd>Fresh egg pasta (<i>pasta fresca</i>): soft "00" flour + eggs</dd><dt>Texture</dt><dd>Pale yellow, soft and silky, rich egg flavour; keeps only a short time</dd><dt>Sauces</dt><dd>Butter, cheese, cream, slow meat ragù; stuffed pastas</dd></dl></div>
+<div class="zone c"><h3>Centre</h3><p class="zc">The meeting point, using both egg and egg-free doughs.</p><dl><dt>Dough</dt><dd>Both: egg ribbons like pappardelle, and egg-free pici, rigatoni and penne</dd><dt>Texture</dt><dd>Firm, often hollow shapes that catch bold sauces</dd><dt>Sauces</dt><dd>Little cream: pecorino, guanciale, egg yolk, tomato, olive oil</dd></dl></div>
+<div class="zone s"><h3>South</h3><p class="zc">Sunny and dry, ideal for durum wheat; eggs were historically a luxury.</p><dl><dt>Dough</dt><dd>Dried pasta (<i>pasta secca</i>) and hand shapes: durum semolina + water</dd><dt>Texture</dt><dd>Golden and firm with a springy <i>al dente</i> bite; dries well and stores for months</dd><dt>Sauces</dt><dd>Tomato, olive oil, vegetables and seafood</dd></dl></div>
+</div>
+<p class="note">The dividing line runs very roughly through Rome. North of it the damp climate made pasta hard to dry, and richer farms could spare eggs; the south's dry sun and durum wheat made dried pasta the everyday staple. It is a tendency, not a rule.</p>
+<div class="mapwrap">
+<div class="map"><svg viewBox="0 0 520 600" id="itmap" role="group" aria-label="Map of Italy with clickable pasta regions"><path class="land" d="M58.5,62L60,63.8L60.8,64.4L61.9,64.7L63,64.8L64,64.6L66.2,63.9L67.2,63.3L67.7,63.2L70.2,63.6L71.4,63.2L73.6,61.9L74.6,61.5L75.4,61.4L75.8,61L76.2,60.4L76.7,60.2L80.3,61.2L80.8,61.6L81.2,62.1L81.8,63.1L81.9,63.3L82.3,63.4L82.5,63.4L82.9,63.2L83.2,63.2L84.9,63.9L85.8,64L86.4,64.2L86.6,64.2L87,64L87.2,63.8L87.2,63.5L87.3,63L87.3,63L88.1,63L88.1,62.1L88.6,61.3L89.1,60.9L91.6,60.6L92,60.4L92.2,60.3L92.7,59.7L92.7,59.6L93.1,58.9L93.2,58.8L93.4,57.4L93.4,56.8L93.6,56.3L93.9,55.7L94.2,55.5L94.9,55.4L95.3,55.3L96.8,54.1L97.7,52.5L97.7,50.6L96.7,48.6L96,47.9L95.9,47.7L96.1,47.3L96.5,46.8L97.1,46.1L97.9,45.8L99.4,45.6L100.2,45.1L102,43L103,42.5L103.4,42.2L103.8,41.8L103.9,41.4L104,40.9L103.7,40.7L103.6,40.4L104,39.9L104.8,39.2L105.7,38.7L107.2,38.4L107.7,38.4L108.7,38.6L109,39.3L109.2,40.4L109.2,41.9L109,43.3L108.2,45.9L108,47.2L108.1,48.5L108.4,49.2L109.2,49.8L110,50.2L110.9,50.7L111.8,51.8L113.9,55.2L114.3,55.3L114.9,55.6L116.5,56.6L117.1,56.7L117.3,56.5L117.9,56.1L118.1,56L118.2,56L118.4,56.1L118.6,56.5L118.8,56.8L119.5,56.8L120.5,56.9L120.9,57.1L121.8,58.3L121.2,59.5L120.2,60.6L119.6,62L119.3,62.2L119.3,62.3L120,62.4L120.5,62.6L122.4,63.8L122.7,64L122.9,64.3L123.1,65.1L123.7,66.2L124,66.9L124.1,67.6L124.2,68.5L123.9,69L123.8,69.6L123.6,70.4L125,70L126.1,70.6L127.1,70.9L128.3,69.5L129.3,67.8L129.4,67L129.1,66.1L128.7,65.9L128,65.7L127.6,65.6L127.4,65L127.2,64.2L126.8,63.7L126.7,63.7L126.7,63.5L126.7,63.4L126.8,63.2L128,62.3L127.4,60.5L127.6,59.9L128.5,59.3L129.2,59L129.6,58.9L129.9,58.4L130,57.8L130,56.7L130.1,56L130.9,55.1L133.5,53.4L133.7,52.9L133.9,52.4L134.2,51.9L134.5,51.6L134.9,51.5L135.3,51.1L135.7,50.7L136.3,48.8L137.3,46.7L137.6,45.7L137.7,45.1L137.2,43.3L137.3,42.5L137.3,41.9L137.3,41.4L136.8,41L136.6,40.4L136.9,39.1L137.6,37.9L138.2,37.4L139.8,37.2L140.6,37.5L140.5,38.1L141.4,38.9L141.6,39L142,38.9L142.2,38.6L142.4,38.3L142.6,38L143.2,37.6L143.4,37.5L143.5,37.8L143.6,42.7L143.4,43.4L143.6,43.7L143.8,43.9L144.5,44.4L144.9,44.6L145.5,46.5L145.9,47.1L146.5,47.7L147.4,47.9L151.4,48.2L152,47.9L152.5,47.2L152.5,46.8L152.6,46.2L152.6,45.7L153.1,45.3L153.3,45.3L154.2,45.8L154.7,45.9L155.4,45.7L157.7,44.6L159.2,44.4L160,44.5L160.6,44.6L161.4,45.3L161.7,46L161.6,47L161.8,48.2L162.3,48.8L163.7,50.1L164,51L164,52.1L165.1,52.1L166.6,51.7L167.6,51L168,50.1L167.7,49.2L166.2,47.7L166,47.2L165.9,46.7L165.9,46.2L166,45.6L166.3,45.1L167.1,44.5L167.3,44.2L167.6,43.1L167.4,42.5L166.9,42.2L165.3,41.9L164.3,41.5L163.8,40.8L164.3,39.8L164.1,39.5L164,39.3L163.9,38.9L163.9,38.4L164,37.9L164,36.8L164.1,36.5L164.4,36L165.2,35.3L165.5,34.9L165.9,33.3L166.1,33L166.4,32.7L169.8,31.9L170.6,31.9L171.1,32.3L171.2,32.9L170.9,33.9L171.1,34.5L172.5,35.1L172.8,35.3L173,35.5L173.1,35.8L173.5,36L174,36.1L175.2,36L177.7,36.7L178.3,36.6L178.6,36.2L178.7,35.8L179.1,34.6L179.1,33.3L178.9,32.3L178.2,31.7L176.7,31.5L176.1,30.8L175.9,29.8L176,29.3L176.4,28.9L176.8,28.3L176.8,27.7L176.8,27.1L176.9,26.7L177.6,26.2L178,25.7L178,25L177.7,24.2L177.6,23.5L178.4,22.6L178.7,22.3L178.8,21.9L179,20.3L180,21.1L181.5,21.3L185,20.5L185.6,20.4L186.1,20.6L188.8,22.2L189,22.7L188.9,23L188.1,23.7L187.9,23.9L188.1,24.4L188.5,24.4L189.2,24.1L189.6,24.3L190.6,24.8L191,24.9L191.6,24.7L191.9,24.7L192.2,24.9L192.8,25.4L193.2,25.6L193.5,25.6L194.7,25.2L195.3,25.1L196.5,25.2L197,25.5L197.5,25.4L198,24.9L198.8,23.6L198.9,23.5L199.3,23.3L199.5,23.1L199.5,22.9L199.5,22.4L199.5,22.1L200.2,20.6L200.6,18.8L200.9,18.3L203.2,16.1L203.7,15.8L206.2,15L208.5,14.6L209.7,14.9L210.8,15.4L211.8,15.5L213.1,14.4L213.3,14L213.6,13.8L213.9,13.7L214.6,13.9L214.8,14L214.9,14.2L215.2,14.4L215.4,14.6L215.8,14.7L216,14.6L216.4,14.4L217.4,14.2L218.2,14.1L220,14.4L220.3,14.5L220.6,14.5L221.2,14.5L222.3,15.4L222.9,15.7L223.3,15.6L224,15L224.4,14.7L225.9,14.5L227.1,13.6L228.6,12.8L230.1,12.3L232.5,12.2L236,10.4L236.6,10.3L238.2,10L239.1,10.3L238.9,10.9L238.9,11.6L238.2,12.5L236.2,13.7L235.8,14.6L236.1,15.1L236.2,15.7L236.3,16.8L236.6,17.4L236.8,17.9L236.8,18.3L236.3,18.8L236.7,19L237.5,19.1L237.9,19.3L238.3,19.7L238.4,20L238.7,20.2L239.1,20.4L240.5,20.5L241.1,20.8L241.4,21.9L241.5,22.6L241.4,23L241.2,23.3L241.1,23.9L241.1,24.5L241.2,24.8L241.4,25.1L241.7,25.3L242.5,25.6L243.1,25.7L243.7,26L243.9,27.1L244.7,28.7L245.8,29.8L247.3,30.4L248,30.5L249.1,30.7L250.1,31.4L250.7,31.7L251.2,31.8L253.2,31.5L255,31.7L255.2,31.8L255.9,32.3L256.2,32.4L256.6,32.4L257.1,32.2L257.3,32.2L257.7,32.3L258.5,32.5L260.4,33.8L268.5,34.3L271.3,35L273.6,36.3L274.3,36.6L275.7,36.6L279.1,35.8L280.6,36.2L282.7,36L283,36.1L283.5,36.6L283.7,36.8L285.2,36.8L289.5,38.1L290,38.2L290.4,38.1L290.5,38.4L290.5,38.8L290.3,39.1L290.1,39.3L290.1,40.6L290,40.9L289.8,41.5L289.1,41.8L288.3,41.8L287,41.9L286.2,42.8L285.6,43.8L284.7,44.7L283.1,45.6L282.2,46.2L281.9,46.4L281.4,46.5L281,46.9L280.5,48L280,48.9L279.9,49.1L279,49.7L279.3,50.1L279.5,50.8L279.7,52L280.2,52.7L280.3,53.3L280.6,53.8L281.6,53.7L281.1,52.7L281.6,52.9L282.7,53L283.2,53.2L284.1,53.5L284.8,53.9L285.8,54.9L286.7,55L287.7,54.9L288.2,55L288.6,55.1L288.7,55.5L288.8,56L287.9,57.8L284.6,60.4L284,60.8L283.3,61.9L283.5,62.2L283.5,62.5L283.5,62.9L283.3,63.3L283,63.4L282.6,63.9L282.9,64.4L283.2,64.5L283.2,64.6L283.3,64.7L284.2,65.8L285.2,65.7L286.3,65.1L287.3,64.9L287.6,64.8L288.2,65.8L287.8,66.8L287.7,67.8L287.4,68.5L286.4,70.9L286.3,72.6L286.5,73.2L286.8,73.6L287.8,74.2L288.9,74.3L289.6,74.5L291,75.5L291.4,75.8L293.8,76.8L296.6,81.5L297,81.9L297.5,82.3L297.9,82.3L297.9,82.3L297.6,83L297,83.9L296.3,84.7L294.6,84.9L293.2,84.3L291.5,84.4L291.7,84L292.1,83.4L293.1,83.3L294.1,83.5L294.9,83.3L294.5,83.2L294.1,82.8L293.7,82.2L292.4,81.6L293.1,81.3L292.9,80.5L292.4,79.5L291.9,78.9L289.1,76L288.5,75.5L286.6,74.6L285.8,74.5L285.2,75.1L284.8,76.2L285,77.1L286,77.3L284.7,77.9L284.5,78.1L284.3,78.5L283.3,78.7L283,78.8L282.3,79.5L281.5,80.1L280.6,80.5L279.7,80L280.2,80L280.8,79.6L281.5,79.3L281.6,78.8L281.3,78L279.9,77.7L279.4,77L278.8,77.2L275.4,76.5L275.1,76.3L274.3,75.5L274,75.3L273.6,75.4L272.5,75.8L272,76.6L271.8,76.7L271.4,76.6L271.1,75.8L270.7,75.7L270.4,75.9L270.4,76.4L270.5,76.8L270.9,77.1L270.9,77.4L270.1,77.5L269.4,77.9L269,78.6L269.1,79.5L269.8,79.9L270.5,79.7L271.8,79.1L271.4,79.8L270.2,80.8L269.9,81.7L269.5,82.2L268.7,82.5L265.9,82.6L264.6,82.9L259,86.7L253,89.6L249.5,90.8L249,91.4L248.6,91.5L247.4,91.9L246.4,92.5L246,92.5L246.2,91.9L246.6,91.2L246.9,90.6L246.6,90.2L247,90.3L247.2,90.2L247.4,89.9L247.4,89.5L247.6,89.5L247.7,89.9L248,90.1L248.1,90.1L248.4,89.8L247.9,89.2L248.3,89.2L248.6,89.2L249,89.1L249,89.2L249.1,89.1L249.3,89.2L249.3,89.4L249.4,89.5L249.3,89.5L248.9,89.5L248.9,89.8L249.6,89.8L249.8,89.2L249.9,88.4L250.1,88.1L250.8,88.1L251.3,87.8L251.7,87.4L251.9,86.7L251.5,86.9L250.6,87.6L250.4,87.6L249.8,86.9L249.5,86.5L249.4,85.7L248.6,86.1L247.6,87L247.1,87.9L247.4,88.5L247.4,88.8L246.9,88.7L246.2,88.2L246,88.5L245.7,88.5L245.5,87.4L245.1,88.2L245.2,88.7L246.5,89.2L246.5,89.5L246,89.7L245.3,89.8L245,89.7L245,89.2L243.8,89.2L242.4,89.9L241.2,91.2L240.4,92.5L240.4,92.9L240.7,92.9L240.3,93.4L240.2,93.8L240.3,94.2L240.7,94.6L240.3,95.1L240.3,95.5L240.3,95.8L240.2,96.3L239.9,96.5L239.5,96.5L239.4,96.7L239.6,97.3L239.3,98L239.1,98.5L238.9,98.9L238.1,99L237.6,98.9L237.2,98.5L237,98.7L236.7,99.8L237.1,100.2L237.5,101.2L237.9,101.5L238.2,101.2L238.5,100.6L238.6,100L238.5,99.4L239.1,99.7L239.3,100.2L239.3,100.9L239.4,101.8L239,102L238.9,102.2L239.1,102.5L239.4,102.8L239.2,103.6L239.6,104.2L240.3,104.5L240.9,104.5L240.8,104.3L240.6,104.3L241.1,103.8L241.9,103L242.3,102.8L242,103.6L242.2,104.4L242.5,105L242.8,105.8L242.8,107.5L243,109.3L242.7,109.2L242.3,109L242.3,108.7L242.3,108.2L242.3,108L241.9,109.1L241.9,109.9L242.3,110.4L243,110.3L242.9,110.2L242.9,110L242.8,109.7L243.4,110.3L243.9,111L244.3,111.8L244.7,112.5L244.7,112.8L244.4,112.8L244.3,112.9L244.2,113.1L243.9,113.1L244.4,113.8L244.9,113.1L245.1,112.5L244.9,111.9L244.4,111.1L244.9,111.5L245.6,111.9L246.1,112.2L246,112.8L246.5,113.4L246.7,113.6L247.1,113.8L247.9,114.7L248.6,115.6L249,115.2L248.8,115.3L248.6,115.2L248.6,114.8L249.1,114.8L249.6,115L250,115.3L250.3,115.8L250.3,116.3L249.9,116.9L250,117.2L249.8,117.7L249.6,118L249.5,118.3L249.4,118.3L249,118.3L248.9,118.9L248.9,120.5L248.6,121.2L248.2,122.1L247.1,123.4L247.1,123.1L247,122.6L246.7,122.1L246.5,121.7L247,120.5L247.1,119.9L247,119.3L246.5,119.1L246.1,119.4L245.8,119.8L245.7,120.1L245.3,121L245.3,121.4L246.1,121.8L246.1,122.2L245.8,122.6L245.4,122.7L245.4,123L245.7,123.1L246.1,123.3L246.5,123.4L246.1,124.2L245.4,124.7L244.7,124.8L244,124.2L243.6,123.6L242.8,122.7L242.1,122.3L241.7,122.3L240.8,123L240.8,123.3L241.3,123.3L240.3,126.8L240.1,128.7L240.3,130.9L240.8,132.5L241.1,133.3L241.5,133.6L241.4,134.2L241.3,137.8L241.4,140L242.5,145L242.6,146.3L242.7,146.6L242.8,147L243.3,147.7L243.5,147.9L243.5,148.9L243.7,149.9L244.4,151.8L245.1,153.2L246.2,154.6L247.6,156L248.4,157.4L249.5,158.6L250.8,159.7L251.7,160.1L253.8,162.8L254.8,163.9L256,164.8L256.6,165.2L258.2,165.7L258.3,165.8L260,166L260.7,166.4L262.1,167.5L264.6,168.5L264.9,169L265.2,169.5L276.3,179.1L280.5,181.7L281.3,181.9L281.7,182.4L283.4,183L284.3,183.6L284.7,183.3L284.9,183L285.1,182.7L285.2,182.7L285.3,182.6L285.4,182.5L285.6,182.5L285.8,182.5L286,182.8L286,183L286.1,183.1L286.8,183.5L287.4,184.3L287.8,185L288.1,185.5L288.9,185.6L289.5,186L289.8,186.7L289.5,187.5L295,200.8L295.5,201.8L295.6,202.1L295.9,203.9L296.1,204.3L296.6,205.1L297.7,207.6L298.2,209.4L299,213.6L300.5,218.8L302,224L303.4,227.3L304.2,228.9L306.5,232.5L306.7,233.2L307,233.8L312.5,240.1L314.8,242.2L317.5,243.9L318.7,244.8L320.4,247.4L325.3,252.1L326.6,252.9L328.8,253.7L330.2,254L330.8,254.4L331.2,255.2L331.4,257.2L331.7,258.2L332.1,258.9L332.8,259.2L332.9,259.2L333.6,259.4L334.4,259.8L335.6,260.8L337,261.4L340.1,261.9L341.5,262.4L342.1,262.8L343.2,264.1L343.6,264.4L344.3,264.6L345.8,265.7L346.5,266L347.3,266.1L348.1,266.3L352.4,266.2L356.8,267L358.5,267L364.7,265.7L370.7,265.8L380,264.3L383.2,265L383.2,265.1L384.3,265.4L385.2,266.7L385.8,266.7L385.7,267.4L386,268.3L386.4,270.2L386.6,270.9L386.5,271.7L386.2,272.3L385.6,273.1L384.8,273.9L384.2,274.2L383.5,274.5L382.9,275.1L381.8,276.4L380.7,277.5L376.9,279.6L376,281L375.8,282.9L376,284.9L376.6,286.5L377.4,287.7L378.6,288.6L380.9,290.1L383.4,290.7L383.9,291.2L384.5,291.7L391.6,294.6L397.7,297.6L400,298.1L400.7,298.7L401.3,299.2L402.9,300.2L411.9,302.7L412.6,303.4L412.9,303.4L412.9,303L413.2,302.9L414,303.7L420.6,305.5L426.2,308.2L429,310.1L430.4,311.3L431.9,313.4L432.5,313.6L433.2,313.8L434.6,314.8L437,317.2L437.6,317.4L438.4,317.6L439.8,318.4L443.1,319.1L443.6,319.3L447.6,320.7L451.3,323.2L454.3,323.5L455.6,324.1L455.7,325.2L456.1,325.2L457,324.8L457.6,324.9L457.9,325.2L457.9,325.7L458.1,326.2L458.9,327L459.1,327.2L459.1,329.5L462.4,331.9L466,333.7L466.8,333.8L467.1,334L467.8,335.3L468.4,335.6L469.7,336.7L470.8,338.3L471.4,339L472.1,339.2L472.4,339.5L475.2,342.9L478,348.4L478.3,348.8L478.4,349L478.7,349.1L478.5,349.7L478.6,350L478.8,350.3L478.8,350.8L478.6,351.3L477.9,351.9L477.8,353.4L477.2,354L475.9,355.1L475.3,357.3L475.2,357.8L475.1,358.9L474.8,360.1L474.8,360.5L475,361.8L475.2,362.4L474.8,365.1L475,365.5L474.7,365.7L474.4,366.4L474.2,366.5L473.4,366.5L473,366.5L472.7,366.3L470.8,365L470.1,364.8L468.6,364.9L468,364.8L467,364.2L466,363.9L464.9,362.9L463.4,361.9L462.9,361.8L462.4,361.6L459.7,358L459.3,357.6L459.2,357.2L459.9,357.2L460.2,356.8L460.3,356.2L460,355.5L459.5,355.1L458.4,354.8L458,354.6L459.3,353.7L459.6,352.5L459,351.3L457.7,350.1L456.7,349.4L456.1,348.7L455.8,348.1L455.7,347L455.5,346.2L455.3,345.5L454.9,345.2L455.3,345.1L455.3,344.9L453.3,343.5L452.7,343.3L439.9,343.4L439.2,343.2L437.1,342.2L436.7,342.1L435.9,342.2L435.6,342.3L435.3,342L434.6,341.4L434.3,341.3L433.6,341.2L431.5,340L429.3,339.4L428.3,338.9L427.7,338.2L428.6,337.8L429.3,337L429.5,336.3L428.6,335.5L429.3,335.1L431.2,335.4L432,334.9L432.1,334.1L431.4,334L429.8,334.6L430,334.6L430.1,334.3L429.2,334L428.6,334.3L427.9,334.8L427.1,335.1L426.8,335L426.7,334.7L426.4,334.2L426.2,333.8L425.8,333.7L425,333.7L424.6,333.7L421.7,333.6L419,335.1L416.7,337.5L415.1,340.3L412.1,345L411.4,346.6L410.7,349.6L410.5,350.1L409.9,350.5L408.7,352.9L407.2,354.3L406.6,354.9L405.9,356.2L405.8,358L405.8,358.7L406.4,360.5L407.2,362L406.9,362.6L406.3,363.2L405.8,364.4L404.1,366.2L402.8,368.6L402.2,370.3L402.3,371.8L402.7,373.2L403.9,374.4L403.9,374.7L403.4,376L404.7,377.4L406.5,378.5L407.7,379L412.6,379.1L413.9,379.4L414.6,379.8L415.3,380.4L415.9,381.1L416.1,381.8L416.5,382.2L418.9,383.2L420.8,384.6L421.5,384.9L422.3,384.9L423.1,385.2L423.5,385.7L424.1,386.4L425,387.3L426.1,388.2L427.6,388.8L429,388.9L427.8,392.4L427.6,395.1L427.5,395.8L427.7,396.4L428,397L428.8,398.1L428.9,398.7L428.9,400.3L428.3,403.2L428.4,404.7L429.5,406.5L429.7,406.9L429.9,407.1L431.2,407.6L431.8,407.6L431.1,408.2L430.7,408.5L430.6,408.9L430.6,410.8L430.7,411.1L429.4,412.3L429.3,412.6L429,412.8L428.7,413.3L428.2,414.3L427.8,413.4L426.8,413.2L425.7,413.6L425,414.2L424,413L423.2,412.7L422.4,412.5L421.6,412.7L417.8,413.9L413.6,416.1L412.1,417.3L411.9,417.7L411.4,418.1L409.3,419.4L408.3,420.4L407.8,421L407.4,422.5L407.1,423.3L406.7,424.2L406.5,425.4L407,425.7L407,425.9L407.1,426.7L407.7,430.5L408.5,433.9L408.6,435.1L408.5,438.8L408.3,439.5L406.8,441L406.2,441.8L405.8,441.9L404.7,443.1L403.5,443.6L399.8,445.7L398.6,446.9L393.5,453.8L392.8,455.5L392.1,460.8L391.6,462.4L391.2,463.1L390.8,463.7L390.2,464.2L389.7,464.6L387.8,465.1L387.3,465.3L385,464.7L377.9,465.4L376.7,465.2L375.7,464.7L374.7,464.1L374,463.5L373.1,462.4L372.8,461.4L372.7,460.5L373.6,459.7L372.5,458.1L372,457.3L372.2,456.5L372.7,455.6L372.9,454.6L372.9,453.7L372.4,452.5L372.2,450.9L372.9,449.7L374.2,449.1L378.2,447.8L378.5,447.3L378.6,447.1L379.2,446.5L379.3,446.3L379.8,444L382.3,437.8L382.8,435.6L382.8,433.9L382,432.6L380.8,431.3L380.5,431.1L380,430.9L379.8,430.6L379.4,430.1L379.4,429.9L379.3,429.6L379.5,429.1L379.7,428.5L380.4,428.1L381.9,427.5L384.4,425.7L385.8,425.1L387.4,424.8L390.3,425L391,424.9L391.5,424.5L392.6,423.6L393.4,422.1L393.9,420.2L393.9,418.1L393.8,416L393.6,415L393.2,414.3L392.6,413.8L391.7,413.7L391.2,413.3L390.6,412.4L388.1,407.4L386.1,395.7L385.6,394.1L384,389.4L382.4,387.5L381.4,385.8L380.2,384.7L379.2,383.9L378.8,383.4L378.5,382.1L378,380.9L377.5,378.9L376.6,377.7L376.2,376.9L375.3,371.8L375.3,372.2L375.1,371.2L374.8,370.7L374.5,370.5L374.5,370.2L374.9,368.3L374.6,367.1L373.2,365.2L372.9,364.6L372.6,363.6L372,362.8L370.8,361.5L369.6,359.7L368.7,359.1L368.6,358.7L368.6,358.1L368,358.3L365.1,358.2L364.3,358.7L363.7,359.8L362.3,360.7L361.1,362.2L360.5,362.5L358.5,362.3L357.8,362.1L356.7,360.7L356.3,360.5L356,360.8L355.6,360.9L355.2,361L354.7,360.9L354.7,360.6L355.4,360L354.7,358.7L353.5,357.5L352.6,356.8L351.9,356.5L349.3,354.1L348.7,353.8L348.2,353.9L347,354.3L346.3,354.3L345.9,353.9L345.3,352.9L344.6,352.2L343.5,351.8L343.2,351.6L342.8,351.2L342.1,351.4L341.4,350.9L341,350.8L340.8,349.9L341.7,348.6L342,347.5L341.7,346.6L341.7,346.1L342.1,345.9L342.5,345.8L342.9,345.5L343.3,345.1L344.1,344.8L344.2,344.3L344.2,342.8L343.2,341.2L339.7,334.2L338.7,332.5L337.5,331.3L336.6,330.3L335.6,329.5L334.4,329.2L333.1,329.7L332.1,330.6L331.7,330.8L329.6,330.7L329.2,330.8L327.6,332.3L326.7,332.5L325.6,332.3L324.5,331.6L323.8,332.1L322,332.5L321.2,333.2L319.5,334.2L319.1,334.9L318.5,334.2L318.3,333.1L318.7,332.2L319.5,331.7L320.4,331.6L320.6,331.5L321,331.1L321.3,330.5L322.8,329L324,328.5L324.1,327.7L323.8,326.8L323.2,326.1L322.5,325.6L321.7,325.8L321.2,325.5L320.8,325.3L320.3,324.7L319.7,324.4L319,323.6L317.6,322L316.9,321.5L316.2,321.4L315.1,321.6L314.2,321.9L313.8,322.5L313.5,323.4L312.7,323.4L312,322.8L310.9,322.6L309.9,322.1L309.4,321.9L308.9,322L308.7,322.5L308.7,323.1L308.9,323.8L308.9,324.4L308.6,324.3L307.7,324.1L307.4,323.8L307.8,321.8L307.5,319.9L306.5,317.6L304.4,313.9L303,313L302.6,312.6L302.4,312.1L302.3,311L302.3,310.5L301.2,308.5L299.9,306.4L297.6,303.6L295,301.2L294.4,301.1L293.3,301.3L292.8,301.3L292.5,300.9L290.2,301.3L289,302.1L289.4,303.5L288.4,303.6L288,303.5L287.5,303.2L287.4,302.7L287.1,302.5L286.9,302.9L286.6,302.9L285.9,302L280.1,299.3L278.6,299.2L275.5,299.8L274.9,300.2L273.6,301L272.1,301.6L271.3,302.7L270.5,303L269.6,302.8L269.3,302.1L269.1,301.2L268.7,300.5L268.3,299.8L267.6,298.4L267.1,297.6L264.9,295.2L263.8,294.2L262.6,293.5L261.9,293.3L259,293.1L258.4,293L255.7,291.3L254.8,290.9L254.4,291.3L254.1,291.9L253.6,291.3L250.8,287L247.1,282.7L243.2,279.1L242.7,278.6L241.6,278.4L241.1,277.9L240.8,277.8L239.6,277.5L239.3,277.4L238.8,276.7L238.5,275.8L238.4,274.8L238.3,273.8L238.2,272.9L237.8,271.9L236.8,270.3L236,269L232.4,266.2L232,265.9L231.6,265.5L231.5,264.9L231.2,264.5L230.3,264.4L229.9,264.2L229.4,263.6L228.8,263L228.2,262.6L227.5,262.3L224.6,262.3L224.2,262.4L223.9,261.8L223.5,260.8L222.9,259.9L222.5,259.5L222.1,258.8L221.3,257.8L221.1,257.3L221,256.5L220.9,255.7L218.9,251.5L218,250.1L213.7,246.6L211.8,246.1L209.3,244.7L208.4,244.4L208.4,244L208,243.8L207.7,243.6L207.3,243.6L206.9,243.6L207.2,243.9L206.1,243.9L203.4,242.9L202.8,242.8L202.2,242.8L201.6,242.9L201.4,243.4L201.2,244.1L200.7,245L200.5,245.5L200.3,245.5L199.9,245.4L199.6,245.5L199.5,245.5L199.2,245.3L198.7,244.7L197.8,244.3L197.2,243.7L197,243L197,242.4L197.5,241.7L197.9,241.5L199,241.9L199.9,241.9L200.5,241.1L200.8,239.9L200.9,238.6L200.8,237.9L200,236.6L199.8,235.7L199.4,235.7L199,235.9L198.7,236L198.2,235.3L197.9,234.3L197.5,233.5L196.9,233.2L196.9,232.2L196,231.5L194.3,230.4L194,229.8L193.9,229L193.7,228.3L193.4,228L193,227.8L192,226.6L190.1,225.5L184.3,223.4L185.2,222.7L185.6,221.9L185.6,220.9L185.6,219.8L185.8,219.5L185.9,219.2L186.1,218.9L185.9,218.3L185.6,217.8L185.2,217.4L182.7,216.1L180.9,215.7L179,215.5L177.4,216L177.5,216.5L177.7,216.8L176.6,217.2L176,216.4L175.2,213.9L176.2,213.2L176.7,212.3L177.6,209.5L177.5,208.9L177.5,207.8L177.6,206.8L177.9,206.1L177.7,205.3L177.6,204.2L177.5,202.2L177.4,201.2L177,200.1L174.3,194L172,190.7L171.5,190.1L170.3,189.5L170,188.7L169.3,184.8L168.6,172.8L168.1,171L166.8,167.2L165.6,165.4L164.1,164.3L163.1,162.3L162.5,161.9L161.9,161.6L160.6,160.7L159.8,160.5L159.3,160.2L158.9,160L158.8,160.3L158.7,160.5L158.4,160.7L158,160.7L157.6,160.6L157.1,160L156,159L155.4,158.3L155,158.5L153.8,157.5L153.2,157.5L153.4,157.9L153.3,158L153,158.1L152.9,158.2L153,158.6L153.3,158.9L153.5,159.2L153.9,159.3L153.9,159.6L153.6,159.7L153.5,159.8L153.4,160.3L153.9,160.5L153.7,160.9L153.3,160.8L153.1,160.1L152.9,159.7L151.2,158.8L149.5,157.1L149.1,156.8L148.1,155.9L147.7,155.6L146.7,155.6L146.3,155.4L145.9,155.2L144.7,153.7L144.5,153.6L144.3,153L143.7,152.5L142,151.7L141.6,151.4L141.4,150.9L141.2,150.2L140.8,150.5L140.1,150.5L139.5,150.4L139.2,150L139,149.6L137.4,148.7L137.1,147.6L133.4,145.4L132.4,144.4L132,144.9L131.7,145.4L131.5,146.1L131.5,146.8L129.9,146.1L129.2,145.6L129.4,145.1L128.8,143.9L127.8,143.2L124.2,142.5L122.4,141.7L121.4,141.1L121.2,141.3L119.5,141.1L118.7,140.9L118.4,140.7L118,140.1L115.7,139.9L114.8,140L114.4,140.2L113.3,141L112.9,141.4L112.7,141.6L112.4,141.6L112.2,141.6L111.9,141.5L109.6,143L109,143.1L108.6,143.3L107.7,144.1L104.9,145.8L104.1,146.8L104.3,147.7L103.9,148.3L103.7,148.5L103.7,148.9L103.6,149L103,149.3L102.8,149.5L102.6,150.1L102.6,150.7L102.6,151.2L102,151.7L101.1,152.1L99.1,152.7L98.1,153.2L97.5,153.7L97,154.2L96,155.4L96,155.7L96,156.5L95.9,156.9L95.6,157.7L95.4,158.2L93.6,160.1L92.9,161.2L93.3,162.3L93.3,162.6L92.5,162.7L91.4,164L90.4,164.2L90.1,164.5L90,164.7L89.8,165L89.7,165.4L89.1,165.6L88.2,165.8L85.7,167.4L79.3,168.5L77.5,169.6L75.9,170L71.5,169.6L70.5,170L69.9,170L69.7,169.7L69.3,169.5L68.9,169.5L68.4,167.1L68.4,165.8L68.9,164.7L70.6,163.2L71.4,162L73.3,160.5L74.2,159.7L74.5,159.1L74.9,158.1L75.1,157.4L75.5,157L76,156.6L76.6,156.1L76.6,155.3L76.5,155L76.2,154L75.4,153.2L75,152.3L75.6,150.7L74.4,150.4L73,151.3L71.9,151.3L65.6,152.7L64.2,152.6L63.8,152.5L63.5,152.2L63.4,151.7L63.1,151.4L62.6,151.1L61.7,151L61.1,150.6L57.4,148L56,147.4L54,146.2L53.5,146L53,146L52.6,146.1L52.2,146.1L51.7,145.9L51.5,145.5L51.3,145.1L51.2,144.5L51.1,144.1L50.7,143.7L50.1,143.1L49.7,142.8L49.5,142.3L49.2,141.3L49,140.9L48.2,139.9L48.1,139.6L48,139.2L48,138.9L48.1,138.6L48.6,137L48.8,136.6L50,136.1L49.2,135.2L48.1,134L47.4,132.5L47.4,131L47.8,130.4L49.7,129.1L51.1,127L51.7,126.7L51.4,125.6L51.7,124.6L52.4,123.8L53.2,123.5L53.8,123.5L55.1,123.9L55.7,124L55.6,123.4L54.6,121.2L54.5,120.7L54.4,119.6L54,118.4L54.1,118.4L54.3,117.6L54.4,117.5L54.5,117.3L54.5,117.2L54.5,117L54.4,116.8L54.3,116.5L53.7,115.7L51.9,114.9L51.3,114.8L49.6,115L48.9,114.8L46.5,113.2L45.5,112.1L44.9,111.1L45.2,108.3L45.1,106.8L44.2,106.1L43,105.9L42.6,105.6L42.3,104.8L42.2,104.3L42.2,103.9L42.2,103.6L41.6,103.1L41.2,102L41.6,101.5L42.1,101.1L42.3,101L43.6,100.4L43.8,100.3L44.5,100.5L44.7,100.4L45.1,100.2L45.8,99.8L46.1,99.6L47.2,100L48.5,100.7L49.8,101.3L50.9,100.8L51,100.5L50.8,100.3L50.6,99.9L50.9,99.5L51.2,99.5L51.9,99.5L52.3,99.5L52.8,99L53.5,98L54,97.5L55.3,97.1L56.5,96.9L56.8,97L57.3,97.5L57.4,97.6L57.7,97.3L58.4,96.2L59.4,95.4L59.5,94.7L59.2,93.6L59.1,92.2L59.3,91.9L60.5,90.6L61.3,89.4L61.6,88.6L61.8,88L61.4,87.8L60.1,87L59.6,86.6L59.4,86L59.2,85.4L58.9,85.1L58.8,84.8L57.4,83.6L55.8,82.6L55.6,81.8L55.6,79.8L55.4,79.3L55,78.8L55.1,78.4L55.2,78L55.7,77.1L55.7,76.8L55.6,76.1L55.1,75.8L54,75.4L53.6,75L52.8,74.2L52.5,74L51.5,73.7L50.6,72.9L50,71.8L49.7,69.7L49.6,68.8L49.8,68L50,67.1L50.6,66.4L51.1,66.1L52,65.9L52.4,66L52.6,66.2L52.7,66.6L52.9,66.5L53,66.2L53.1,65.9L53.1,65.6L53.4,65.7L54.3,65.7L54.9,65.5L55.8,65.2L56.5,64.7L57,63.9L57.3,63.2L57.6,62.6L58,62.2ZM246.5,169.8L247.7,169.6L248.4,168.5L248.2,168.3L248.4,168.2L248.4,168.1L248.5,168L248.5,167.9L248.7,167.4L248.9,166.6L248.7,165.7L248.5,165.2L247.5,165.4L246.3,166L245.9,166.4L245.4,166.9L245,168.2L245.5,169.2ZM229.1,522.4L230.5,523.9L231.1,524.7L231.2,525.8L230.2,527.2L228.9,526.9L227.5,525.9L226.4,524.7L226.3,524.3L226,523.6L225.9,522.7L226.5,522.4L226.6,522.3L226.9,522.1L227,522.1L227.3,522.1L227.8,522.6L227.9,522.7L228.2,522.8L228.5,523L228.8,522.9ZM240.2,467.1L240.8,467.2L241,467.1L241.5,466.9L241.8,466.8L242,467.1L242.6,467.5L243.3,467.7L243.9,467.8L243.5,468.4L242.9,468.5L242.2,468.2L241.7,467.8L241.2,468.1L240.8,468.1L240.3,467.6ZM368,446.9L369.1,446.9L371.4,447.8L372.8,448L372.7,448.5L372.6,448.7L372.2,448.8L371.9,448.8L370.2,449.9L369.7,450.6L369.6,451.2L369.4,452L370,452L368.3,455.1L367.2,457.8L363.2,463.4L359.8,469.1L359.1,470.7L358.5,471.8L357.5,472.6L356.4,474.3L356.3,475.1L356.3,475.6L356.8,476.5L356.8,477.1L356.7,477.6L356.1,478.2L356,478.6L356,479.7L355.5,481.2L355.4,482.3L354.9,484.1L352.9,486.4L352.3,487.9L352.1,488.7L352,489.6L352.3,494.6L352.5,495.4L352.8,496.1L353.1,496.5L355.9,497.9L357.5,498.2L358.2,498.7L358.8,499.5L359.3,500.7L358.5,500.1L358.2,500.3L358,500.9L357.6,501.4L357.7,500.6L357.4,500.2L356.9,500.2L356.5,500.5L356.7,501.1L356.1,502.2L356.6,503.7L357.5,504.7L358.2,504.2L358.8,504.5L358.8,504.8L358.1,505L358.3,505.7L358.9,506.5L359.6,506.9L360.5,506.9L361.1,507.3L361.4,508L361.1,509.2L360.5,509L360.3,509.3L360.4,510L360.7,510.3L361.6,510.1L361.9,510.4L362.3,510.9L362.4,511.8L362.1,511.9L361.6,511.7L361.5,511.5L361.2,511.6L359.9,512.4L360.1,512.7L359.8,513L359.7,513.1L360,513.4L360,513.7L359,513.8L358.3,514.2L357.7,514.6L357.1,514.8L356.3,515.4L355.6,516.3L353.7,521.6L353.7,522.2L353.2,522.7L353.5,523.7L354.3,525.3L355.1,528.2L355,528.9L354.3,529.7L353.4,529.9L352.7,529.7L351.8,529.1L351.2,528.3L350.9,528.1L350.4,527.7L349.9,527.6L349.6,527.7L349.3,527.9L348.9,528.4L347.8,527.9L346.4,526.8L344.8,526.4L343.5,526.7L340.7,528L340.6,527.6L340.4,527.5L340,527.7L339.3,527.1L336.9,526.8L336.3,525.9L335.8,525.4L333.4,524.6L332.7,524.2L332.1,524.3L328.9,523.7L328.5,523.1L325,516.1L323.9,514.7L320.3,511.2L317.4,509.4L314,508L312.6,507.7L308.1,508.2L307.7,508.2L307,508.8L306.6,508.9L304.8,508.7L302.3,506.8L300.8,506.2L299,505.8L297.6,505.3L296.3,504.4L292.9,501L291.8,500.2L290.3,499.8L288.5,499.6L287,499L285.9,498.2L283.8,496.6L282.1,495.6L281.4,495L280.9,494.7L280.5,494.6L280.1,494.3L279.1,492.5L278.8,492.2L277.9,491.7L277.5,491.1L277.2,490.9L276.8,490.7L276.5,490.5L276,489.9L275.9,489.7L271,489.1L270.5,489.3L270,489.4L269.6,489.2L269.3,488.7L269.2,487.7L269,487.3L267.9,486.2L266.7,485.7L263.4,485.3L260.3,485.4L257,486L255.4,485.9L254.6,485.1L252.9,482.3L252.1,481.5L251.6,481.3L250,481.3L249.3,480.8L248.7,480L248.1,479L247.7,478.1L247.6,477.4L247.4,476.8L247.4,476.1L247,475.6L246.6,475L246.1,474.2L246.3,473.7L246.9,473.3L247,473.6L247.6,473.1L247.7,473L247.6,472.8L247.9,471.5L248,471.5L248.1,470.5L248.3,470.1L248.1,469.8L247.9,469.3L247.7,468.8L247.7,468.5L247.7,468.4L247.9,468.3L248.7,466.4L249,465.1L249.3,464.3L249.3,463.6L248.9,463L250,462.6L251,461.4L252.1,460.6L253.4,461L254.5,460.1L255.1,459.5L255.2,458.8L255.5,458.3L256.1,458.3L256.7,458.5L257.2,458.6L257.9,457.8L257.9,456.6L257.8,455.3L258.2,454.5L258.5,455L258.9,455L259.3,455L259.6,456L260.5,458.3L261.6,460.2L262,460.6L263.2,461.1L263.6,461.5L263.6,462L264.9,462.7L266.6,462.5L269.9,460.9L271.3,459.9L271.5,459.5L271.5,459.3L271.5,459L271.5,458.4L271.4,457.9L271,457.4L271,456.9L272.2,455.7L272.1,455.3L272.2,454.9L272.8,454.6L273.2,454.4L273.6,454.5L274.9,455L275.8,455.2L276.9,455.2L277.9,454.8L278.2,453.7L278.7,453.8L279.1,453.7L279.7,453.5L280.4,453.2L281,453L281.3,453L281.4,453L281.6,453.4L281.6,453.7L281.7,454L283.1,455L283.4,455.3L283.4,456.9L283.6,457.3L284.2,458.8L289,458.4L290.1,459.1L290,460.1L290.1,460.5L290.4,461.1L290.7,461.4L292,461.9L293.3,463.1L294.4,463.8L296.3,464.1L296.9,464.4L296.7,464.5L296.7,464.6L296.6,464.8L297.4,464.7L300,465.1L300.8,464.8L302.7,463.8L304.2,463.5L304.8,463.1L305.2,462.5L305.8,462.2L308.5,461.7L309,461.1L310.7,462L311.4,462.3L312.4,462.4L313,462.4L314.1,462L319,462.6L321.2,462.5L323.4,461.8L325.2,460.8L326.5,461.4L328.3,461L333.2,459L334.5,458L335.6,456.9L337,455.1L337.4,454.9L338.7,455L339.5,454.9L342.5,454L343,453.7L343.4,453.5L343.7,453.4L344.8,453.4L345.3,453.7L346,454.5L346.3,454.8L346.7,454.7L347.7,455.1L349,454.9L349.4,455L349.6,455.2L350,455.8L350.2,456L351,456.1L351.6,455.9L352.3,455.5L354.4,454.7L355.5,453.3L356.8,450.3L356.6,450L356.6,449.9L356.6,449.7L356.8,449.3L356.6,449.1L356.9,449.1L357.1,449.7L356.8,450.9L357,451.6L357.5,451.9L358.1,451.9L358.8,452L359.9,451.7L363,450.5L363.9,449.9L364.4,449.4L365.8,448.7L367.4,447.1ZM343.3,439.1L343,438.7L343.1,437.9L343.4,437L343.9,436.7L345.2,436.6L345.6,436.9L345.4,437.6L345.7,437.9L346,438.2L346.1,438.3L346.1,438.6L345.1,438.6L345.3,439.2L345.4,439.5L345.7,439.6L345.7,440.1L345,440.2L344.5,439.8L343.9,439.4ZM92.1,406.7L92.3,407L92.4,407.1L92.7,407.1L93,407L93,406.9L93.1,406.8L93.2,407L92.5,407.5L92.2,407.9L92.3,408.3L92,408.9L91.7,410.6L91.2,412L91,412.2L90.6,412.3L90.2,412.2L89.9,412L90,411.6L89.8,411.2L88.5,408.8L88.1,407.1L88.3,406.1L88.3,405.6L88,405.6L88,405.3L88.6,404.3L89.6,405L90.8,405L91.8,405.2ZM86.7,400.4L86.6,402.1L86.7,404.1L86.5,404.9L85.8,405.1L85.1,405.1L84.4,404.7L84.6,404.1L84.6,403.8L83.7,402.8L83.4,402.1L83.7,401.4L84.3,401L86,400.6ZM303.8,328.6L303.4,328.4L302.8,328.5L302.3,328.7L301.8,329L301.5,328.7L300.5,328.4L300.1,328L300.4,327L300.6,326.5L300.9,326.3L300.8,326.1L300.6,325.6L301.4,325.6L303.8,326.4L304.6,326.9L304.5,327.2L304.5,327.6L304.6,327.9L304.3,328.1ZM90.1,307.4L89.1,308L89,309.4L88.8,310.5L87.5,310.3L87.8,309.9L87.9,309.4L88.1,308.9L88.1,308.5L88.3,308.1L88.8,307.6L89.5,307L90.1,306.7L90.3,306.2L90.2,305.5L90.3,305L90.6,304.9L91.3,305L91.4,304.9L91.4,304.6L91.7,304.4L92.1,304.1L92.1,304.4L92.2,304.7L92.3,305.1L92.7,305.5L92.7,306L92.7,306.7L92.2,307.1ZM146.4,334.7L147.3,335.7L147.6,336.1L147.6,336.6L147.2,337.4L147,337.9L146.8,339L146.5,339.7L145.7,341.2L144.9,342.9L144.5,343.6L143.7,343.8L143,344.1L142.5,344.8L141.8,346.2L141.4,346.7L140.4,347.5L140,348.1L139.5,349.1L139.5,349.9L139.6,352L139.7,352.5L140.4,355.1L140.8,355.8L141.3,356L141.7,356.3L142.5,357.6L143.3,358.2L143.2,359L141.7,362.7L141.3,364.3L141.7,365.7L142,365.5L142.3,365.3L142.4,365.4L142.5,365.7L142.4,366.1L142.1,366.3L141.8,366.3L141.7,366.3L141.4,367L141.2,367.6L141.1,368.2L141.3,368.8L141.1,368.8L141.1,369L141.3,369.2L141.5,369.4L141.6,369.5L141.6,369.7L141.1,370.4L140.7,371.4L140.5,372.6L140.3,373.8L140.5,374.5L140.6,375.7L140.5,376.4L140.5,376.9L140.1,377.8L140.1,378.4L139.9,378.8L139.8,379.1L139.5,379.7L139.4,380.4L139.6,382.6L139.5,383.9L138.4,387.2L139,388L138.7,389.6L137.6,392.2L137.2,394.4L137,395.1L137.1,395.9L137.4,396.3L138.3,397L138.3,397.4L137.2,397.8L136.2,398.8L135.6,400.2L135.8,401.4L135.5,401.9L135.5,402.2L135.8,402.5L136,402.8L135.9,403.2L135.4,404.2L135.4,404.7L135,405.1L134.3,405.4L133.7,405.8L133.5,406.8L133.1,406.7L133,406.5L133,406.2L133.3,405.8L132.6,405.4L132,405.3L131.5,405.4L130.9,405.7L130.5,405.7L130.4,405.3L130.1,405L129.3,404.6L128.3,403.5L128.1,403.3L127.8,403L126.8,402L126.6,401.8L126.2,401.7L125.6,401.4L125.2,401.1L124.9,400.7L124.7,401L124.1,400.7L123.4,400.5L122,400.3L121.2,400.6L120.6,401.2L120.2,401.9L120,402.2L118.9,401.8L118,400.9L116.5,399L116.1,399.3L115.8,399L115.5,398.6L115.1,398.3L114.6,398.1L114.2,398.2L114.2,398.3L114.7,398.5L114.7,399L114.4,399.4L114.7,399.5L114.9,399.7L115.1,400L115.5,400.1L116.5,400L116.7,400.2L116.7,400.6L116.6,400.8L115,402.4L114.5,403.1L114.2,404L114,405.2L114.1,406.1L114.2,407.1L114.5,407.9L114.7,408.2L115,408.4L115,408.9L114.4,409.8L113.9,411.6L114.2,411.6L113.7,411.8L113.6,411.8L113.3,411.6L112.9,412.2L108.8,416L108.5,416.1L108.1,416.2L108,416.3L107.5,417L107.2,417.2L106.7,417L106.3,416.6L105.3,415.7L105.3,416.7L104.8,415.8L104,414.9L102.9,414.3L102,414.2L101.2,414.5L100,415.2L99.4,416.1L99.5,417.2L98.9,417.5L98.7,417.1L99,416.2L98.7,415.9L98,415.9L97.3,415.7L97.3,415.4L98.1,414.6L98.1,413.3L97.6,412.4L96.8,412.5L96.6,409.9L96.2,407.7L95.9,407.7L95.6,408L94.6,407.5L94.1,407.4L94.2,407.1L94.7,406.4L94.1,405.9L93.3,406.4L93.3,406.2L93,405.9L92.9,405L92.7,404.4L92.3,404.1L91.8,404.5L91.6,403.9L91.8,402.7L91.7,402.1L91.4,401.6L91,401.5L90.7,401.5L90.8,402L90.6,401.9L90.4,401.6L90.3,401.3L90.3,400.8L90.2,400.2L90.1,400.1L89.8,400.1L89.5,399.9L89.3,399.1L89.3,398.7L89.5,398.3L91.5,396.2L91.8,395.2L91.2,394.1L91.4,393.4L90,392.3L89.8,391.3L90,390.8L90.7,390.1L90.9,389.7L91,389L91.1,388.5L90.6,387.2L90.4,387L90.4,386.8L90.7,386.2L91.9,384.9L92.5,384.1L93.1,382.5L93.6,381.6L93.3,381.2L93.8,380.6L93.7,379.5L93.4,377.5L93.4,375.2L93.2,374.7L93.3,374.4L93.4,373.9L93.3,372.6L93.5,372.3L93.9,372.5L94.3,372.7L95.5,374.7L96,375.4L96.8,375.8L97.9,375.6L96,374.8L95.6,374.5L95.6,373.6L96.2,372.8L96.8,372L97.3,371.4L97,371.4L96.8,371.7L96.7,372.1L96.5,372.2L96.3,372.4L96.7,371.9L97.1,371.2L97.5,370.3L97.6,369.6L97.8,368L97.7,367.4L97.5,366.7L96.7,365.7L95.6,364.9L94.4,364.8L93.4,365.5L93.7,365.8L93.7,365.5L94,365.4L94.1,365.5L94.4,365.5L93.9,365.8L93.6,366.3L93.3,367.5L93,367.1L93.3,366.6L93.1,366.2L92.7,365.8L92.2,365.2L92,365.2L91.9,365.1L91.8,364.7L91.8,364.3L92,364L92.1,363.7L92.1,363.3L91.9,361.5L92,361L92.6,359.9L92.6,359.3L92.1,358.5L91.5,358.8L91.4,358.6L91.8,358.2L92.4,357.9L92.5,357.9L93.6,357.9L94.3,357.7L94.6,357.6L95,357.4L95.5,356.8L95.8,356.1L96,355.3L95.7,354.6L95.2,353.3L95,352.3L95,349.7L95.8,347.4L95.8,345.9L95.3,344.7L94.6,343.9L93.6,343.1L93.3,343.5L92.6,342.7L92.5,341.8L93,339.2L92.9,338.3L92.6,336.9L92.1,335.7L91.6,335.2L90.9,334.7L90.7,333.7L90.5,332.5L90.2,331.3L89.6,330.4L88.6,330.5L86.7,331.6L85.9,331.1L86.3,330.2L86.8,329.5L85.8,329.2L85.3,329.7L84.8,330.6L84.6,331.8L84.2,331.1L84.1,330.2L83.9,329L83.9,328.7L84.6,328.3L85.2,327.9L85.7,327.2L85.9,326L86,326L86.1,325.8L86.3,325.5L86,325.4L85.5,325.3L85.4,325.2L85.1,324.9L84.6,324L84.3,323.7L83.9,323.5L87.1,316.8L87.4,316.1L87.5,315.1L87.3,314.4L86.6,314.1L86.1,313.6L86.3,312.8L86.7,311.9L87.1,311.3L87.4,311.3L87.5,311.9L87.8,312L88.1,312L88.3,312.4L88.3,312.8L88.1,313.4L88,314.1L88.1,314.7L89.7,316.9L90.9,317.8L95.1,318.5L97.1,319.2L98,319.4L98.7,319.3L101.8,318.2L102.5,317.5L103.2,316.8L103.5,316.1L106.1,315L107.1,315L107.6,315.1L108.2,315.4L110.4,313.8L111.1,313.1L112.6,310.9L113,310.5L113,310.3L113,310.2L112.7,310.1L114,309.7L114.4,309.5L114.7,309.2L115.1,308.3L115.4,308.1L115.8,307.9L116.5,307.3L117.1,306.6L117.7,305.4L118.4,305.1L121,304.8L121.5,304.7L122.6,303.7L122.9,304.1L123.5,303.3L123.8,302.5L123.8,300.5L124.1,299.6L124.8,299.2L125.6,299L126.5,298.7L126.5,299.1L126.7,299.4L127,299.5L127.4,299.4L127.8,300L127.7,301.8L128.1,302.1L128,301.9L127.8,301.6L128,301.3L128.2,300.8L128.4,300.8L128.5,301.5L128.5,301.7L128.4,301.8L128.4,302.2L128.9,302.1L129.1,302L129.3,301.9L129.5,302.1L130.1,302.6L130.3,301.4L130.8,301.7L132.1,303.1L132.1,302.6L132.5,302.9L132.8,303L133.1,303.1L133.5,303.1L133.5,303.4L133.2,303.5L133.2,303.7L133,303.8L132.9,304.1L133.3,304.3L133.6,304.6L133.8,305.1L134.1,305.5L133.9,305.8L133.9,306.3L134,307.5L134.6,306.5L134.7,306.1L135.1,305.9L135,305.6L135,305.4L134.9,305.3L134.6,305.1L135.2,304.9L135.6,304.9L136.1,305.1L136.7,305.2L136.8,305.1L136.9,304.7L137.2,304.8L137.5,305.2L137.2,305.6L137.6,305.9L137.8,306.1L138,306.2L138.3,306L138.5,306L138.5,306.2L138.7,306.2L138.8,306.3L138.6,306.9L138.6,307.4L138.3,307.9L137.9,308.4L137.9,308.2L137.8,307.9L137.7,307.6L136.9,310.6L136.6,311.4L137.3,311.4L137,310.7L137.7,310.4L138.1,310.5L138.2,311L138.1,311.8L138.2,311.8L138.3,311.7L138.3,311.5L138.3,311.5L138.6,311.7L138.6,311.8L138.9,311.8L139.4,311.2L140.5,311.4L141.4,311.8L142.2,312.3L141.7,312.8L141.1,312.7L140.6,312.4L139.9,312.2L139.4,312.5L139.1,313.3L138.9,314.2L138.5,314.8L138.6,315.5L138.1,315.7L136.4,315.4L136.3,315.7L136.4,315.8L136.1,315.9L136.4,316.5L136.7,316.5L137,316.2L137.4,316.2L137.8,316.4L138.4,316.9L138.7,317L139.4,316.8L139.9,316.4L140.5,316.2L141.3,316.4L141,316.8L140.9,317.1L140.6,317.3L140.2,317.3L140.2,317.7L141.5,318.4L141.8,318.6L141.7,319.2L142,319.4L142.3,319.4L142.7,319.1L143,319.6L143.4,319.9L143.8,320.1L144.3,320.2L142.9,320.6L142.6,320.9L142.9,321.6L142.9,321.9L142.3,321.7L141.8,322L141.6,322.4L142,322.9L142.2,322.3L142.3,323L143.3,324.5L143.6,325.1L143.7,326.1L144.7,328.5L144.8,329.1L145,332.2L145.1,332.7L145.2,333.1L145.5,333.3L146.1,333.4L146.2,333.7L146.2,334.2ZM173.8,221.1L173.5,221.5L173.3,222L173.3,222.6L173.6,223.2L173.3,224L172.9,224.6L172.3,224.9L171.7,225.1L172.5,225.5L173,226.4L173.2,227.3L172.7,228L172.4,227.4L172.1,227.4L171.8,227.4L171.4,227.2L171.2,226.9L170.9,226.1L170.7,225.8L170.3,225.5L169.8,225L169.4,225L168.9,226.1L168.6,225.2L167.2,226L166.4,225.3L166.2,226.1L166.1,226.4L165.8,226.4L162.8,226.3L162,225.9L161.4,225.2L161.2,223.9L161.6,223L162.4,222.5L163.3,222.2L164.1,222.2L164.5,222.3L165.3,222.8L165.8,223L166.4,223.1L167.2,223L167.2,222.8L167.3,222.7L167.1,222.7L167,222.6L167.5,222.3L167.5,221.9L167.5,221.8L168.2,221.9L169.5,222L169.4,222.7L169.8,223L170.3,223L170.5,222.9L170.7,222.4L171,222.2L171.2,222L171.5,221.7L171.9,220.4L172.2,219.9L172.7,219.7L173,219.9L173.4,220.1L173.6,220.6ZM355.3,421.9L355.6,422L355.9,422.2L355.8,422.6L355.6,422.9L355.5,423.2L355.4,423.5L355.1,423.7L354.5,423.7L353.8,423L353.8,422.8L354.1,422.6L354.5,422.3L354.6,422.1L354.8,421.9L355,421.8ZM254.1,589L254,589.1L254.1,589.4L254,589.8L253.7,590L253.3,589.9L253.1,589.7L253,589.7L251.3,589.1L250.6,588.8L250.2,588.6L250.5,588.4L251.3,588.4L251.8,588.5L253.7,588.7L254,588.8L254.1,588.9ZM135.5,300.4L135.6,300.7L135.7,301L135.7,301.3L135.3,302.7L135.4,302.9L135.4,303.2L135.2,303.6L135,303.5L134.7,303.1L134.4,302.9L134.2,303L134,302.8L134.5,301.9L134.3,301.5L134.4,301.1L134.8,300.5L134.9,300L135.2,300.1ZM133.8,300.8L134,301.1L134,301.3L132.5,301.5L131.8,301.4L131.7,300.9L131.7,300.5L131.8,300.3L132.1,300.2L132.4,300L132.7,299.7L132.7,299.3L132.8,299.2L133.1,299.2L133.4,299L133.6,299.1L133.7,299.4L133.9,299.8L133.9,300.2L133.8,300.7ZM160.6,233.2L160.7,233.5L160.7,233.6L160.7,233.9L160.7,234.2L160.3,234.4L159.8,234.4L159.4,234.2L159,233.9L159.2,233.5L159.6,233.4L159.8,233L160.1,232.3L160.4,232.3L160.5,232.9Z"/><path class="div-line" d="M30,258 C 150,258 300,260 470,255"/><text class="div-t" x="34" y="247">↑ mostly egg pasta</text><text class="div-t" x="34" y="280">↓ mostly dried pasta</text><g id="pins"></g></svg><div class="hint">Tap a pin</div></div>
+<div class="panel" aria-live="polite"><div id="regInfo"></div><div class="picker" id="picker" role="group" aria-label="Choose a region"></div></div>
+</div>
+</div></section>
+
+<style>
+.cook .cg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;margin-top:28px;align-items:start}
+.recipe{background:var(--card);border:2px solid var(--red);border-radius:10px;padding:24px;box-shadow:8px 8px 0 color-mix(in srgb,var(--red) 22%,transparent)}
+.recipe h3{font-size:30px}
+.recipe .meta{color:var(--soft);font-size:14.5px;margin:4px 0 16px}
+.serv{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.serv button{width:44px;height:44px;border-radius:50%;border:2px solid var(--red);background:transparent;color:var(--red);font:700 22px/1 "Libre Franklin",sans-serif;cursor:pointer}
+.serv button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.serv output{font-family:"Abril Fatface",Georgia,serif;font-size:28px;min-width:2ch;text-align:center}
+.ing{list-style:none;margin:0 0 18px;padding:0}
+.ing li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px dotted var(--line);font-size:15.5px}
+.ing .q{font-weight:700;color:var(--red);white-space:nowrap;min-width:6.5em}
+.rsteps{margin:0;padding-left:22px;font-size:15.5px}
+.rsteps li{margin-bottom:8px}
+.tips{display:grid;gap:12px}
+.tip{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.tip svg{width:56px;height:56px}
+.tip b{display:block;font-size:17px}
+.tip span{font-size:15px;color:var(--soft)}
+@media(max-width:860px){.cook .cg{grid-template-columns:1fr}}
+</style>
+<section class="band cook" id="cook"><div class="wrap">
+<h2>Cook it like a trattoria</h2>
+<p class="lede">The simplest dish is the best test of technique. Learn spaghetti al pomodoro, and the same habits will improve every pasta you make.</p>
+<div class="cg">
+<article class="recipe">
+<h3>Spaghetti al pomodoro</h3>
+<p class="meta">Campania-style tomato and basil · about 30 minutes</p>
+<div class="serv"><span>Servings</span><button type="button" id="minus" aria-label="Fewer servings">−</button><output id="n" aria-live="polite">2</output><button type="button" id="plus" aria-label="More servings">+</button></div>
+<ul class="ing" id="ing"></ul>
+<ol class="rsteps">
+<li>Bring a large pot of water to a rolling boil, then add the salt.</li>
+<li>Warm the olive oil with the lightly crushed garlic over low heat until it smells sweet, not brown. Add the tomatoes, crush them with a spoon, season with a pinch of salt and simmer 15–20 minutes until thick.</li>
+<li>Remove the garlic. Drop the spaghetti into the boiling water and stir for the first minute so the strands don't stick.</li>
+<li>Scoop out a mug of the cloudy cooking water, then drain the pasta 1–2 minutes before the packet time.</li>
+<li>Toss the spaghetti in the sauce over medium heat with a splash of pasta water until glossy and clinging. Off the heat, add torn basil and a little extra olive oil. Serve with cheese if you like.</li>
+</ol>
+</article>
+<div class="tips">
+<div class="tip"><svg viewBox="0 0 56 56"><path d="M8 18h40l-4 30H12z" fill="#8d9aa0"/><path d="M12 22q16 6 32 0" stroke="#cfe3ee" stroke-width="4" fill="none"/></svg><div><b>Use plenty of water</b><span>About 1 litre per 100 g of pasta, so the temperature recovers fast and the pasta moves freely.</span></div></div>
+<div class="tip"><svg viewBox="0 0 56 56"><rect x="18" y="10" width="20" height="36" rx="6" fill="var(--card)" stroke="var(--soft)" stroke-width="2"/><g fill="var(--soft)"><circle cx="24" cy="16" r="1.6"/><circle cx="28" cy="14" r="1.6"/><circle cx="32" cy="16" r="1.6"/></g></svg><div><b>Salt the water, not just the sauce</b><span>About 10 g per litre. Pasta absorbs salt only while it cooks; it's the one chance to season it from inside.</span></div></div>
+<div class="tip"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="20" fill="var(--gold)"/><circle cx="28" cy="28" r="7" fill="#fff6dc"/></svg><div><b>Cook it <i>al dente</i></b><span>"To the tooth": tender with a slight bite, and a faint pale dot at the centre if you bite a strand. It finishes cooking in the sauce.</span></div></div>
+<div class="tip"><svg viewBox="0 0 56 56"><path d="M14 14h28v30a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="#e9dccb"/><path d="M42 20h6v12h-6" stroke="#e9dccb" stroke-width="4" fill="none"/></svg><div><b>Save the pasta water</b><span>Its dissolved starch thickens and binds sauces. It is the secret of carbonara and cacio e pepe.</span></div></div>
+<div class="tip"><svg viewBox="0 0 56 56"><ellipse cx="28" cy="34" rx="22" ry="10" fill="#555c61"/><path d="M14 30q14-12 28 0" stroke="var(--gold)" stroke-width="5" fill="none"/><path d="M48 32l8-6" stroke="#555c61" stroke-width="5"/></svg><div><b>Marry pasta and sauce in the pan</b><span>Never just ladle sauce over plain pasta. A minute of tossing together is what makes it one dish.</span></div></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.myths{background:var(--red);color:#fff}
+.myths h2{color:#fff}
+.myths .lede{color:#ffe3dc}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:28px}
+.myth{background:var(--bg);color:var(--ink);border-radius:10px;padding:18px 20px}
+.myth .m{font-family:"Abril Fatface",Georgia,serif;font-size:21px;line-height:1.2;margin:0 0 4px}
+.myth .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.tag.no{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.tag.half{background:color-mix(in srgb,var(--gold) 30%,transparent);color:light-dark(#7a5a10,#f2cf75)}
+.myth p{font-size:15px;margin:0}
+</style>
+<section class="band myths" id="myths"><div class="wrap">
+<h2>Pasta myths, busted</h2>
+<p class="lede">Some of these are taught in cooking classes; one is printed on menus around the world.</p>
+<div class="mg" id="mythGrid"></div>
+</div></section>
+
+<style>
+.src{font-size:14.5px;color:var(--soft)}
+.src h2{font-size:28px;color:var(--ink);margin-bottom:12px}
+.src ul{columns:2 320px;column-gap:32px;padding-left:18px;margin:0}
+.src li{margin-bottom:6px;break-inside:avoid}
+footer{background:var(--board);color:#d8d2c2;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer b{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:26px;color:var(--gold)}
+footer a{color:#fff}
+</style>
+<section class="band src" id="sources"><div class="wrap">
+<h2>Sources &amp; further reading</h2>
+<ul>
+<li><a href="https://www.nationalgeographic.com/history/history-magazine/article/daily-life-pasta-italy-neapolitan-diet">National Geographic: The twisted history of pasta</a></li>
+<li><a href="https://www.scientificamerican.com/article/noodling-the-noodles/">Scientific American: al-Idrisi and Trabia, 1154</a></li>
+<li><a href="https://www.khaleejtimes.com/lifestyle/food/dig-deep-into-the-evolution-of-good-old-italian-pasta">Khaleej Times: Montanari on Arab Sicily and pasta</a></li>
+<li><a href="https://www.atlasobscura.com/articles/spaghetti-eaten-by-hand-naples">Atlas Obscura: when spaghetti was street food</a></li>
+<li><a href="https://www.barilla.com/global/help-with/gastronomic-library/theoretical-practical-cuisine">Barilla Gastronomic Library: Cavalcanti's tomato vermicelli</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8834582">PMC: durum wheat and Italian dried-pasta law</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pesto">Wikipedia: Pesto (Ratto, 1863)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Carbonara">Wikipedia: Carbonara</a></li>
+<li><a href="https://www.gamberorossointernational.com/news/food-news/carbonara-from-1954-the-first-recipe-for-romes-iconic-dish-which-comes-from-milan-and-is-made-with-garlic/">Gambero Rosso: the 1954 carbonara recipe</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Fettuccine_Alfredo">Wikipedia: Fettuccine Alfredo</a></li>
+<li><a href="https://stefangourmet.com/2025/03/16/the-new-official-recipe-for-ragu-alla-bolognese/">Stefan's Gourmet Blog: the 2023 official ragù</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Amatriciana">Wikipedia: Amatriciana (EU TSG)</a></li>
+<li><a href="https://www.italymagazine.com/featured-story/foodie-guide-egg-pasta">Italy Magazine: guide to egg pasta</a></li>
+<li><a href="https://jeanlavigne.substack.com/p/italian-pasta-101">Italian Pasta 101: the north–south divide</a></li>
+<li><a href="https://www.eataly.com/us_en/magazine/how-to/how-to-cook/italian-pasta-guide">Eataly: regional guide to pasta</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Farfalle">Wikipedia: Farfalle (strichetti)</a></li>
+<li><a href="https://www.the-pasta-project.com/garganelli-pasta-from-romagna-emilia-romagna/">The Pasta Project: garganelli from Romagna</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Corzetti">Wikipedia: Corzetti</a></li>
+<li><a href="https://italysegreta.com/underrated-pasta-shapes/">Italy Segreta: busiate and other shapes</a></li>
+<li><a href="https://www.smithsonianmag.com/arts-culture/your-ten-step-guide-to-perfect-pasta-946855/">Smithsonian: a guide to perfect pasta</a></li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<div><b>The Story of Pasta</b><br>An illustrated guide to Italy's favourite food. All illustrations are drawn for this page.</div>
+<a href="#welcome">Back to the menu ↑</a>
+</div></footer>
+
+<script>
+{
+const P='var(--gold)',D='#b98a20';
+const ic={
+spaghetti:()=>{let s='';for(let i=0;i<7;i++){const y=18+i*10;s+=`<path d="M8 ${y} C 60 ${y-4} 140 ${y+4} 192 ${y-2}" stroke="${P}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`}return s},
+linguine:()=>{let s='';for(let i=0;i<6;i++){const y=20+i*11;s+=`<path d="M8 ${y} C 60 ${y-4} 140 ${y+4} 192 ${y-2}" stroke="${P}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`}return s},
+bucatini:()=>{let s='';for(let i=0;i<5;i++){const y=22+i*13;s+=`<path d="M14 ${y} L 186 ${y-3}" stroke="${P}" stroke-width="8" stroke-linecap="butt"/><ellipse cx="14" cy="${y}" rx="2.6" ry="4" fill="${D}"/><circle cx="14" cy="${y}" r="1.4" fill="var(--card)"/>`}return s},
+tagliatelle:()=>{let s='';for(let i=0;i<6;i++){s+=`<ellipse cx="100" cy="50" rx="${70-i*9}" ry="${34-i*4}" stroke="${P}" stroke-width="7" fill="none" transform="rotate(${i*12-30} 100 50)"/>`}return s+`<ellipse cx="100" cy="50" rx="70" ry="34" stroke="${D}" stroke-width="1" fill="none" transform="rotate(-30 100 50)"/>`},
+pappardelle:()=>{let s='';for(let i=0;i<3;i++){const y=24+i*22;s+=`<path d="M10 ${y} C 50 ${y-14} 80 ${y+14} 120 ${y} S 170 ${y-10} 190 ${y}" stroke="${P}" stroke-width="15" fill="none"/><path d="M10 ${y+7} C 50 ${y-7} 80 ${y+21} 120 ${y+7} S 170 ${y-3} 190 ${y+7}" stroke="${D}" stroke-width="1" fill="none"/>`}return s},
+penne:()=>{let s='';[[40,30,-20],[100,58,10],[150,34,-35]].forEach(([x,y,r])=>{s+=`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-30 -9 L 24 -9 L 34 9 L -20 9 Z" fill="${P}" stroke="${D}"/><path d="M-22 -4 L 28 -4 M-18 2 L 30 2" stroke="${D}" stroke-width="1"/><ellipse cx="-25" cy="0" rx="4" ry="9" fill="${D}" transform="skewX(30)"/></g>`});return s},
+rigatoni:()=>{let s='';[[50,46,-12],[130,50,14]].forEach(([x,y,r])=>{s+=`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-34" y="-14" width="68" height="28" fill="${P}" stroke="${D}"/>${[-8,-3,2,7].map(o=>`<path d="M-34 ${o} H34" stroke="${D}" stroke-width="1.2"/>`).join('')}<ellipse cx="34" cy="0" rx="6" ry="14" fill="${P}" stroke="${D}"/><ellipse cx="34" cy="0" rx="3" ry="9" fill="${D}"/></g>`});return s},
+fusilli:()=>{let s='';for(let k=0;k<2;k++){const x0=30+k*90,y=40+k*14;for(let i=0;i<7;i++){s+=`<ellipse cx="${x0+i*9}" cy="${y}" rx="6" ry="16" fill="${i%2?P:D}" transform="rotate(25 ${x0+i*9} ${y})"/>`}}return s},
+farfalle:()=>{let s='';[[60,46,-10],[140,50,15]].forEach(([x,y,r])=>{s+=`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0 L-34 -22 L-34 22 Z M0 0 L34 -22 L34 22 Z" fill="${P}" stroke="${D}" stroke-linejoin="round"/><path d="M-34 -22 l-3 4 3 4 -3 4 3 4 -3 4 3 4 -3 4 3 4 -3 4 3 2 M34 -22 l3 4 -3 4 3 4 -3 4 3 4 -3 4 3 4 -3 4 3 4 -3 2" stroke="${D}" fill="none"/><ellipse cx="0" cy="0" rx="6" ry="10" fill="${D}"/></g>`});return s},
+orecchiette:()=>{let s='';[[50,48],[100,40],[150,52]].forEach(([x,y])=>{s+=`<ellipse cx="${x}" cy="${y}" rx="24" ry="18" fill="${P}" stroke="${D}"/><ellipse cx="${x+2}" cy="${y+1}" rx="14" ry="10" fill="${D}" opacity=".45"/>`});return s},
+conchiglie:()=>{let s='';[[60,48,-15],[140,46,20]].forEach(([x,y,r])=>{s+=`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-30 6 C -30 -26 30 -26 30 6 C 20 20 -20 20 -30 6 Z" fill="${P}" stroke="${D}"/>${[-18,-9,0,9,18].map(o=>`<path d="M${o} 14 Q ${o*1.2} -6 ${o*0.6} -18" stroke="${D}" fill="none"/>`).join('')}<path d="M-14 10 Q 0 2 14 10" stroke="${D}" stroke-width="3" fill="none"/></g>`});return s},
+ravioli:()=>{let s='';[[60,48],[140,48]].forEach(([x,y])=>{s+=`<rect x="${x-30}" y="${y-30}" width="60" height="60" rx="4" fill="${P}" stroke="${D}" stroke-width="2" stroke-dasharray="4 3"/><rect x="${x-18}" y="${y-18}" width="36" height="36" rx="14" fill="#f5cf6c" stroke="${D}" stroke-width=".8"/>`});return s},
+tortellini:()=>{let s='';[[60,50],[140,46]].forEach(([x,y])=>{s+=`<path d="M${x-28} ${y+6} C ${x-30} ${y-26} ${x+30} ${y-26} ${x+28} ${y+6} C ${x+18} ${y+20} ${x+6} ${y+8} ${x} ${y+4} C ${x-6} ${y+8} ${x-18} ${y+20} ${x-28} ${y+6} Z" fill="${P}" stroke="${D}"/><circle cx="${x}" cy="${y-4}" r="7" fill="${D}" opacity=".5"/>`});return s},
+corzetti:()=>{let s='';[[60,48],[140,48]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="30" fill="${P}" stroke="${D}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="22" fill="none" stroke="${D}" stroke-dasharray="3 3"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="${x}" cy="${y-10}" rx="4" ry="9" fill="${D}" opacity=".55" transform="rotate(${a} ${x} ${y})"/>`).join('')}<circle cx="${x}" cy="${y}" r="3" fill="${D}"/>`});return s},
+lasagne:()=>{let s='';[[0,0],[16,14]].forEach(([dx,dy])=>{s+=`<path d="M${30+dx} ${18+dy} H ${160+dx} V ${60+dy} H ${30+dx} Z" fill="${P}" stroke="${D}"/><path d="M${30+dx} ${18+dy} q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t18 0" stroke="${D}" fill="${P}"/>`});return s}
+};
+const shapes=[
+['spaghetti','long','Spaghetti','"little strings"','Round, solid strands; the most famous shape in the world.','Tomato, carbonara, aglio e olio, clams'],
+['linguine','long','Linguine','"little tongues"','Flattened spaghetti, a Ligurian and Neapolitan favourite.','Pesto, seafood, clam sauce'],
+['bucatini','long','Bucatini','from buco, "hole"','Thick strands with a hollow centre that fills with sauce.','Amatriciana, cacio e pepe'],
+['tagliatelle','ribbon','Tagliatelle','from tagliare, "to cut"','Fresh egg ribbons about 7–8 mm wide, the pride of Bologna; coiled into nests (nidi) to dry without tangling.','Ragù alla bolognese, mushrooms'],
+['pappardelle','ribbon','Pappardelle','from pappare, "to gobble"','Very wide egg ribbons from Tuscany.','Wild boar or hare ragù'],
+['penne','short','Penne','"quills" or "pens"','Tubes cut diagonally like an old pen nib; lisce are smooth, rigate are ridged.','Arrabbiata, vodka sauce, baked dishes'],
+['rigatoni','short','Rigatoni','"big ridged ones"','Wide ridged tubes, cut straight, beloved in Rome.','Gricia, amatriciana, meat ragù'],
+['fusilli','short','Fusilli','from fuso, "spindle"','Corkscrews, once made by wrapping dough around a rod.','Pesto, chunky vegetable sauces, pasta salad'],
+['farfalle','short','Farfalle','"butterflies"','Pinched rectangles with crinkled edges from Lombardy and Emilia-Romagna, where they are also called strichetti.','Light cream, peas and ham, salads'],
+['orecchiette','short','Orecchiette','"little ears"','Hand-shaped semolina discs from Puglia, pressed with a knife.','Turnip tops (cime di rapa), sausage'],
+['conchiglie','short','Conchiglie','"shells"','Shells that scoop up sauce; giant ones are stuffed and baked.','Meat sauce, peas, cheese sauces'],
+['ravioli','filled','Ravioli','filled squares','Two sheets of pasta sealed around a filling such as ricotta and spinach.','Butter and sage, light tomato'],
+['tortellini','filled','Tortellini','"little pies"','Tiny rings of egg pasta around meat filling, from Bologna and Modena.','Clear meat broth (in brodo)'],
+['lasagne','filled','Lasagne','one of the oldest names','Wide flat sheets layered and baked; the name is plural in Italian.','Ragù and béchamel, baked']
+];
+const grid=document.getElementById('shapeGrid');
+const drawShapes=f=>{grid.innerHTML=shapes.filter(s=>f==='all'||s[1]===f).map(s=>`<article class="shape"><svg viewBox="0 0 200 96" aria-hidden="true">${ic[s[0]]()}</svg><h3>${s[2]}</h3><div class="mean">${s[3]}</div><p>${s[4]}</p><div class="pair">Best with: ${s[5]}</div></article>`).join('')};
+drawShapes('all');
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawShapes(b.dataset.f)}));
+
+const sauces=[
+['#c8301f','Pomodoro','Campania · Naples','The mother of Italian sauces: tomatoes cooked down with olive oil and garlic, finished with fresh basil. In Naples it is often made with San Marzano plum tomatoes.','Tomatoes, olive oil, garlic, basil, salt','Spaghetti, vermicelli','Cook it fast for brightness, slowly for sweetness.'],
+['#8a3b22','Ragù alla bolognese','Emilia-Romagna · Bologna','A slow-cooked meat sauce, not a tomato sauce with meat. The 2023 reference recipe uses beef and pancetta, soffritto, wine, milk and only a little tomato, simmered for hours.','Beef, pancetta, onion, carrot, celery, wine, milk, tomato','Fresh tagliatelle, lasagne','In Bologna it is never served on spaghetti.'],
+['#3f8a3a','Pesto alla genovese','Liguria · Genoa','A raw sauce pounded in a marble mortar. "Pesto" comes from pestare, "to pound". Never cook it; loosen it with a spoon of pasta water instead.','Basil, pine nuts, garlic, Parmigiano, pecorino, olive oil, salt','Trofie, trenette, linguine','A mortar bruises the basil less than a blender.'],
+['#f0c24a','Carbonara','Lazio · Rome','Eggs and grated pecorino whisked together, then emulsified off the heat with hot pasta, crisp guanciale fat and pasta water into a creamy coating. No cream.','Guanciale, egg yolks, pecorino romano, black pepper','Spaghetti, rigatoni','Too hot and it scrambles; work off the flame.'],
+['#e9e2cf','Cacio e pepe','Lazio · Rome','Three ingredients and a lot of skill: pecorino melted with starchy pasta water into a smooth, peppery sauce. One of Rome\'s oldest shepherd dishes.','Pecorino romano, black pepper, pasta water','Tonnarelli, spaghetti, bucatini','Toast the pepper first; keep the cheese below boiling heat.'],
+['#b8331f','Amatriciana','Lazio · Amatrice','Guanciale rendered until golden, then cooked with tomato and finished with pecorino. The town\'s traditional recipe has no onion and no garlic.','Guanciale, tomato, pecorino, white wine, chilli or pepper','Spaghetti (in Amatrice), bucatini (in Rome)','Protected in the EU as Amatriciana Tradizionale TSG.'],
+['#e3b45a','Aglio, olio e peperoncino','Campania · Naples','The late-night pasta: sliced garlic gently fried in olive oil with dried chilli, tossed with spaghetti and a splash of cooking water.','Garlic, olive oil, dried chilli, parsley','Spaghetti','Golden garlic is sweet; brown garlic is bitter.'],
+['#f3e6b8','Burro e parmigiano (Alfredo)','Lazio · Rome','Fresh fettuccine tossed with butter and Parmigiano. Alfredo Di Lelio\'s version used extra butter; the American "Alfredo" with cream and chicken is a later invention.','Butter, Parmigiano-Reggiano, fettuccine','Fresh fettuccine','In Italy this is simple home comfort food, not a restaurant classic.']
+];
+document.getElementById('sauceGrid').innerHTML=sauces.map(s=>`<article class="sauce"><div class="dot" style="background:${s[0]}" aria-hidden="true"></div><div><h3>${s[1]}</h3><div class="reg">${s[2]}</div><p>${s[3]}</p><dl><dt>Key</dt><dd>${s[4]}</dd><dt>Shapes</dt><dd>${s[5]}</dd><dt>Tip</dt><dd>${s[6]}</dd></dl></div></article>`).join('');
+
+const myths=[
+['no','Marco Polo brought pasta from China.','Italians were already making and trading pasta before Polo returned in 1295. Al-Idrisi described a Sicilian pasta industry in 1154, and Genoa recorded "macaroni" while Polo was still abroad.'],
+['no','Oil in the water stops pasta sticking.','Oil floats on top and never coats the pasta; it just makes it slippery so sauce slides off. Use plenty of water and stir in the first minute.'],
+['no','Salt makes the water boil faster.','The amount you use changes the boiling point by a fraction of a degree. Salt is there for flavour only.'],
+['no','Rinse pasta after draining.','Rinsing washes off the surface starch that helps sauce cling. The one exception is cold pasta salad.'],
+['no','Throw spaghetti at the wall: if it sticks, it\'s done.','Sticking only shows the surface is starchy. The only reliable test is to bite a piece.'],
+['no','Real carbonara has cream.','Roman carbonara gets its creaminess from egg, pecorino and pasta water. Cream did appear in many recipes from the 1950s to the 1980s, but today it marks a non-traditional version.'],
+['half','"Spaghetti bolognese" is Bologna\'s famous dish.','Bologna is famous for ragù, but locals serve it on fresh tagliatelle or in lasagne. Spaghetti with meat sauce is mostly an international creation.'],
+['half','Fresh pasta is always better than dried.','They are different, not ranked. Dried durum pasta stays firm with oily, tomato or seafood sauces; fresh egg pasta suits butter, cream and meat ragù.'],
+['half','Pasta is a fattening "junk" food.','Plain pasta is mostly starch with some protein, and it is a staple of the Mediterranean diet. Portion size and what you put on it matter far more than the pasta itself.']
+];
+document.getElementById('mythGrid').innerHTML=myths.map(m=>`<article class="myth"><span class="tag ${m[0]}">${m[0]==='no'?'Myth':'Half true'}</span><p class="m">${m[1]}</p><p>${m[2]}</p></article>`).join('');
+
+const ing=[[100,'g','spaghetti'],[200,'g','canned whole peeled tomatoes'],[1,'tbsp','extra-virgin olive oil, plus a little to finish'],[0.5,'','garlic clove, lightly crushed'],[4,'','fresh basil leaves'],[1,'litre','water for boiling'],[10,'g','salt for the pasta water (about 2 tsp)'],[10,'g','grated Parmigiano or pecorino (optional)']];
+let n=2;
+const fmt=v=>{const r=Math.round(v*4)/4;const w=Math.floor(r),f=r-w;const fr=f===.25?'¼':f===.5?'½':f===.75?'¾':'';return (w?w:'')+(fr)||'0'};
+const renderIng=()=>{document.getElementById('n').textContent=n;document.getElementById('ing').innerHTML=ing.map(([q,u,name])=>{const v=q*n;const val=u==='g'?Math.round(v):fmt(v);const unit=u==='litre'?(v>1?'litres':'litre'):u==='tbsp'?'tbsp':u;const nm=name.startsWith('garlic')&&v>1?name.replace('clove','cloves'):name;return `<li><span class="q">${val}${unit?' '+unit:''}</span><span>${nm}</span></li>`}).join('')};
+document.getElementById('minus').addEventListener('click',()=>{if(n>1){n--;renderIng()}});
+document.getElementById('plus').addEventListener('click',()=>{if(n<12){n++;renderIng()}});
+renderIng();
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let st='';
+for(let i=0;i<34;i++){const cx=600+(rnd()-.5)*70,cy=262+(rnd()-.5)*40,rx=60+rnd()*150,ry=30+rnd()*80,a=rnd()*180;st+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${a.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="none" stroke="${i%3?'#f0c75c':'#d9a93a'}" stroke-width="${(5+rnd()*2).toFixed(1)}" stroke-dasharray="${(120+rnd()*300).toFixed(0)} ${(30+rnd()*90).toFixed(0)}" stroke-linecap="round"/>`}
+document.getElementById('strands').innerHTML=st;
+const sc=[[140,110,'penne',-25],[260,440,'farfalle',10],[1040,430,'rigatoni',30],[200,250,'orecchiette',0],[960,330,'conchiglie',-20],[330,120,'farfalle',-30],[1090,170,'orecchiette',0],[420,470,'penne',40]];
+document.getElementById('scatter').innerHTML=sc.map(([x,y,k,r])=>`<g transform="translate(${x-80} ${y-40}) rotate(${r} 100 48) scale(.9)">${ic[k]().replace(/var\(--card\)/g,'#fff')}</g>`).join('');
+
+const R=[
+['piemonte','Piedmont','Turin',[79,106],'l','Rich northern cooking: butter, truffles and egg-yolk doughs.',[['ravioli','Agnolotti del plin','Tiny meat-filled parcels "pinched" (plin) shut by hand.','Roast-meat juices or butter and sage'],['tagliatelle','Tajarin','Ultra-thin ribbons made with a very high ratio of egg yolks.','Butter and shaved white truffle']]],
+['lombardia','Lombardy','Milan',[133,89],'r','Alpine valleys and rice country, where pasta meets buckwheat and cheese.',[['pappardelle','Pizzoccheri','Short, flat buckwheat noodles from the Valtellina valley.','Potato, cabbage, melted cheese and garlic butter'],['ravioli','Casoncelli','Folded filled pasta from Bergamo and Brescia.','Butter, sage and pancetta']]],
+['veneto','Veneto','Venice',[243,92],'r','Lagoon flavours and thick, rough strands pressed through a hand press.',[['bucatini','Bigoli in salsa','Thick whole-wheat strands, traditionally made with a press called a bigolaro.','Slow-cooked onions and anchovies'],['pappardelle','Pasta e fasioi','Pasta and borlotti bean soup, a winter staple.','Beans, rosemary, olive oil']]],
+['liguria','Liguria','Genoa',[122,141],'l','A thin strip of coast between mountains and sea, perfumed with basil.',[['corzetti','Corzetti stampati','Thin pasta coins embossed with a carved wooden stamp; the name comes from a 14th-century Genoese coin.','Pesto, or marjoram and pine nuts'],['fusilli','Trofie al pesto','Small hand-rubbed twists made to catch pesto.','Pesto alla genovese, often with potato and green beans'],['ravioli','Pansotti','Herb-filled pasta with no meat.','Creamy walnut sauce (salsa di noci)']]],
+['emilia','Emilia-Romagna','Bologna',[208,140],'r','The heartland of fresh egg pasta, Parmigiano and prosciutto.',[['tagliatelle','Tagliatelle al ragù','Golden egg ribbons rolled by hand: the real "bolognese".','Slow meat ragù'],['tortellini','Tortellini in brodo','Tiny meat-filled rings, a Christmas classic.','Clear capon or beef broth'],['lasagne','Lasagne alla bolognese','Green spinach sheets layered and baked.','Ragù, béchamel, Parmigiano'],['penne','Garganelli','From Romagna: egg-pasta squares rolled around a stick over a ridged comb, the handmade cousin of penne.','Ragù, or peas with pancetta']]],
+['toscana','Tuscany','Florence',[204,176],'l','Simple, earthy country food built on olive oil, bread and game.',[['spaghetti','Pici','Fat, hand-rolled strands from around Siena, made without egg.','Aglione (garlic-tomato) or cacio e pepe'],['pappardelle','Pappardelle al cinghiale','Wide egg ribbons with a rich sauce.','Wild boar ragù']]],
+['abruzzo','Abruzzo','Pescara',[312,241],'r','Mountain and shepherd country, famous for its pasta makers.',[['spaghetti','Spaghetti alla chitarra','Square-edged strands cut on a "guitar" of steel wires.','Tomato ragù with tiny meatballs (pallottine)']]],
+['lazio','Lazio','Rome',[249,269],'l','Rome\'s four great pastas all share pecorino romano and guanciale or pepper.',[['spaghetti','Carbonara','Egg yolks, pecorino, guanciale and black pepper, no cream.','Spaghetti or rigatoni'],['bucatini','Amatriciana','From the mountain town of Amatrice: guanciale, tomato, pecorino.','Bucatini or spaghetti'],['spaghetti','Cacio e pepe','Just pecorino, black pepper and starchy pasta water.','Tonnarelli or spaghetti']]],
+['campania','Campania','Naples',[316,321],'r','Birthplace of dried-pasta culture; Gragnano\'s pasta is EU-protected.',[['linguine','Spaghetti alle vongole','Clams opened in garlic, oil and white wine.','Spaghetti or linguine'],['penne','Pasta e patate','Mixed pasta shapes cooked with potato into a creamy stew.','Provola cheese'],['rigatoni','Ziti al ragù napoletano','Sunday sauce: whole cuts of meat simmered in tomato for hours.','Long ziti, broken by hand']]],
+['puglia','Puglia','Bari',[413,304],'l','The "heel" of Italy, a sea of durum wheat fields and olive groves.',[['orecchiette','Orecchiette con cime di rapa','"Little ears" pressed with a knife, shaped by women in Bari\'s old town.','Turnip tops, anchovy, chilli'],['conchiglie','Cavatelli','Hand-rolled semolina shells with a hollow middle.','Tomato and ricotta or beans']]],
+['calabria','Calabria','Vibo Valentia',[390,428],'l','Hot and bold: chilli is the region\'s signature.',[['fusilli','Fileja con \'nduja','Long twists rolled around a thin rod.','\'Nduja, a spicy spreadable pork sausage, with tomato']]],
+['sicilia','Sicily','Palermo',[283,458],'r','Where Europe\'s dried-pasta trade began; Arab, Greek and Spanish flavours meet.',[['rigatoni','Pasta alla Norma','From Catania, named after Bellini\'s opera.','Fried aubergine, tomato, ricotta salata'],['bucatini','Pasta con le sarde','Palermo\'s sweet-and-savoury classic.','Sardines, wild fennel, raisins, pine nuts, saffron'],['fusilli','Busiate','Long spirals from Trapani, made from semolina and water and wound around a thin rod.','Pesto alla trapanese: almonds, tomato and basil']]],
+['sardegna','Sardinia','Cagliari',[118,401],'r','An island with its own shapes, often coloured with saffron.',[['conchiglie','Malloreddus','Small ridged semolina "gnocchetti" with saffron.','Sausage and tomato (alla campidanese)'],['tortellini','Culurgiones','Wheat-ear pleated parcels.','Potato, pecorino and mint filling, with tomato']]]
+];
+const pinsG=document.getElementById('pins');
+pinsG.innerHTML=R.map((r,i)=>{const [x,y]=r[3],L=r[4]==='l';return `<g class="pin" tabindex="0" role="button" aria-pressed="false" data-i="${i}" aria-label="${r[1]}"><circle class="ring" cx="${x}" cy="${y}" r="10"/><circle class="b" cx="${x}" cy="${y}" r="10"/><text x="${L?x-16:x+16}" y="${y+5}" text-anchor="${L?'end':'start'}">${r[1]}</text></g>`}).join('');
+const pick=document.getElementById('picker');
+pick.innerHTML=R.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${r[1]}</button>`).join('');
+const show=i=>{const r=R[i];
+document.getElementById('regInfo').innerHTML=`<p class="where">${r[2]} · ${r[0]==='sicilia'||r[0]==='sardegna'?'island region':'region'}</p><h3>${r[1]}</h3><p class="about">${r[5]}</p>`+r[6].map(d=>`<div class="dish"><svg viewBox="0 0 200 96" aria-hidden="true">${ic[d[0]]()}</svg><div><b>${d[1]}</b><span>${d[2]}</span><small>Served with: ${d[3]}</small></div></div>`).join('');
+document.querySelectorAll('.pin,.picker button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.i==i));
+document.querySelectorAll('.ring').forEach(c=>c.style.display='none');};
+pinsG.addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)show(+g.dataset.i)});
+pinsG.addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.i)}});
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(7);
+document.querySelectorAll('.ring').forEach(c=>c.style.display='');
+
+const bg=document.getElementById('burger'),nl=document.getElementById('navlist');
+const setNav=o=>{bg.setAttribute('aria-expanded',o);nl.classList.toggle('open',o);bg.querySelector('span').textContent=o?'Close':'Menu'};
+bg.addEventListener('click',()=>setNav(bg.getAttribute('aria-expanded')!=='true'));
+nl.addEventListener('click',e=>{if(e.target.closest('a'))setNav(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bg.getAttribute('aria-expanded')==='true'){setNav(false);bg.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))setNav(false)});
+
+const tech=[
+['spaghetti','Extruding','Spaghetti','Dough is pushed through a metal die full of small round holes. The long strands are cut to length and dried before packing.',[['eRoQiG4rMBc','Extruding fresh spaghetti','Brooklyn Pasta Lab']]],
+['tagliatelle','Rolling & cutting','Tagliatelle','Egg dough is rolled into a thin sheet, loosely folded and sliced into narrow strips, then shaken open into long ribbons.',[['RiAorcTBk34','Hand-cut tagliatelle','Pasta Evangelists']]],
+['penne','Extruding or hand-rolling','Penne & garganelli','Factories extrude hollow tubes and cut them on the diagonal. By hand, Romagna cooks roll small squares around a stick over a ridged comb to make garganelli.',[['BrHfkqYhoWw','Making penne by hand','Marina Fochi'],['zmYlmvmtUVY','How to make penne','The Staff Canteen']]],
+['farfalle','Cutting & pinching','Farfalle','A thin sheet is cut into small rectangles, often with a fluted wheel, and each one is pinched in the middle. One of the easiest shapes to make at home.',[['z96ET7m48fg','Farfalle by hand','With Spice']]],
+['ravioli','Filling & sealing','Ravioli','Small spoonfuls of filling (cheese, meat or vegetables) go on one sheet; a second sheet goes on top and the edges are pressed and cut.',[['8_CnHzZV5ZU','How to make ravioli','Pasta Evangelists']]]
+];
+document.getElementById('techGrid').innerHTML=tech.map(t=>`<article class="tq"><svg viewBox="0 0 200 96" aria-hidden="true">${ic[t[0]]().replace(/var\(--card\)/g,'#2b3a2f')}</svg><p class="how">${t[1]}</p><b>${t[2]}</b><p>${t[3]}</p><div class="vids">${t[4].map(v=>`<a class="vid" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"></span><span>Watch: ${v[1]}<small>${v[2]} · YouTube</small></span></a>`).join('')}</div></article>`).join('');
+}
+</script>
+</body>
+</html>
